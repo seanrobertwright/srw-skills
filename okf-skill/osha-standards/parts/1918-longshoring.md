@@ -9,16 +9,25 @@ tags:
 - maritime
 - longshoring
 - standards
-timestamp: '2026-06-24T00:00:00+00:00'
+generated: { by: claude-code/okf-skill, at: 2026-06-24T00:00:00Z }
+sources:
+- id: osha-index
+  resource: https://www.osha.gov/laws-regs/regulations/standardnumber/1918
+  title: 29 CFR Part 1918 — OSHA standard number index
+- id: ecfr
+  resource: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1918
+  title: 29 CFR Part 1918 — eCFR (authoritative full text)
 ---
 
 # Overview
 
 29 CFR Part 1918 contains OSHA's **Longshoring** standards, covering the handling
 of cargo aboard vessels — the loading, unloading, and movement of cargo on ships,
-as distinct from the shoreside marine terminal operations governed by Part 1917.
+as distinct from the shoreside marine terminal operations governed by Part 1917.[^osha-index]
 
 # Subparts
+
+Subpart titles and section ranges follow the eCFR table of contents.[^ecfr]
 
 | Subpart | Title |
 |---------|-------|
@@ -39,7 +48,5 @@ as distinct from the shoreside marine terminal operations governed by Part 1917.
 - [Part 1917 — Marine Terminals](/parts/1917-marine-terminals.md) — covers shoreside terminal operations.
 - [Part 1915 — Shipyard Employment](/parts/1915-shipyard-employment.md) — adjacent maritime sector.
 
-# Citations
-
-[1] [29 CFR Part 1918 — OSHA standard number index](https://www.osha.gov/laws-regs/regulations/standardnumber/1918)
-[2] [29 CFR Part 1918 — eCFR (authoritative full text)](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1918)
+[^osha-index]: 29 CFR Part 1918 — OSHA standard number index
+[^ecfr]: 29 CFR Part 1918 — eCFR (authoritative full text)

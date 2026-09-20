@@ -8,13 +8,23 @@ tags:
 - 29 CFR
 - reference
 - general duty clause
-timestamp: '2026-06-24T00:00:00+00:00'
+generated: { by: claude-code/okf-skill, at: 2026-06-24T00:00:00Z }
+sources:
+- id: ecfr-chapter-xvii
+  resource: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII
+  title: 29 CFR Chapter XVII — eCFR
+- id: osh-act-section-5
+  resource: https://www.osha.gov/laws-regs/oshact/section_5
+  title: OSH Act of 1970, Section 5 — Duties
+- id: osha-law-regs
+  resource: https://www.osha.gov/laws-regs
+  title: OSHA Law and Regulations
 ---
 
 # Overview
 
 OSHA standards live in **Title 29 of the Code of Federal Regulations (29 CFR),
-Chapter XVII**. The substantive workplace **standards** are grouped by sector:
+Chapter XVII**.[^ecfr-chapter-xvii] The substantive workplace **standards** are grouped by sector:
 
 - General Industry — [Part 1910](/parts/1910-general-industry.md)
 - Construction — [Part 1926](/parts/1926-construction.md)
@@ -41,18 +51,16 @@ Where no specific standard addresses a recognized hazard, OSHA may cite the
 **General Duty Clause** — Section 5(a)(1) of the Occupational Safety and Health Act
 of 1970 (29 U.S.C. § 654(a)(1)) — which requires each employer to furnish a
 workplace "free from recognized hazards that are causing or are likely to cause
-death or serious physical harm." It is a statutory duty, not a 29 CFR standard, so
+death or serious physical harm."[^osh-act-section-5] It is a statutory duty, not a 29 CFR standard, so
 it is described here rather than in [parts](/parts/index.md).
 
 # Related regulatory parts (not standards)
 
-- **29 CFR 1903** — Inspections, Citations, and Proposed Penalties (enforcement).
+- **29 CFR 1903** — Inspections, Citations, and Proposed Penalties (enforcement).[^osha-law-regs]
 - **29 CFR 1904** — Recording and Reporting Occupational Injuries and Illnesses
   (recordkeeping). These are procedural/recordkeeping rules, not safety standards,
   so they are out of scope for the [parts](/parts/index.md) catalog.
 
-# Citations
-
-[1] [29 CFR Chapter XVII — eCFR](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII)
-[2] [OSH Act of 1970, Section 5 — Duties](https://www.osha.gov/laws-regs/oshact/section_5)
-[3] [OSHA Law and Regulations](https://www.osha.gov/laws-regs)
+[^ecfr-chapter-xvii]: 29 CFR Chapter XVII — eCFR
+[^osh-act-section-5]: OSH Act of 1970, Section 5 — Duties
+[^osha-law-regs]: OSHA Law and Regulations

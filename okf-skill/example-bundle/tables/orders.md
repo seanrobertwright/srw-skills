@@ -7,7 +7,11 @@ tags:
 - orders
 - ecommerce
 - transactions
-timestamp: '2026-06-24T00:00:00+00:00'
+generated: { by: claude-code/okf-skill, at: 2026-06-24T00:00:00Z }
+sources:
+- id: orders-runbook
+  resource: https://example.com/runbooks/orders
+  title: Order lifecycle internal runbook
 ---
 
 # Overview
@@ -20,7 +24,7 @@ order belongs to exactly one customer.
 
 - `order_id` (STRING): Primary key. Unique identifier for the order.
 - `customer_id` (STRING): Foreign key to [customers](/tables/customers.md).
-- `status` (STRING): One of `pending`, `paid`, `shipped`, `delivered`, `cancelled`, `refunded`.
+- `status` (STRING): One of `pending`, `paid`, `shipped`, `delivered`, `cancelled`, `refunded`.[^orders-runbook]
 - `total_amount` (NUMERIC): Order total in USD, including tax and shipping.
 - `currency` (STRING): ISO 4217 currency code; always `USD` in this example.
 - `created_at` (TIMESTAMP): When the order was placed (UTC).
@@ -42,10 +46,9 @@ ORDER BY day;
 - [Customers](/tables/customers.md) — each order **belongs to** one customer via
   `customer_id`; join on `orders.customer_id = customers.customer_id`.
 - [Total Revenue](/references/metrics/total_revenue.md) — metric **derived from**
-  this table's `total_amount`.
+  this table's `total_amount`, with a sanctioned
+  [attested computation](/references/computations/total_revenue.md).
 - [Repeat Purchase Rate](/references/metrics/repeat_purchase_rate.md) — metric
   **derived from** order counts per customer.
 
-# Citations
-
-[1] [Order lifecycle internal runbook](https://example.com/runbooks/orders)
+[^orders-runbook]: Order lifecycle internal runbook

@@ -7,7 +7,9 @@ Pure standard library. Usage:
     python analyze_source.py <path> [--json] [--top N]
 
 Produces a deterministic scan: file/extension counts and sizes, markdown stats
-(frontmatter, wikilinks), detected source-type signals, top-level structure, and
+(frontmatter, wikilinks), detected source-type signals, OKF signals (a declared
+okf_version; counts of v0.1 leftovers such as `timestamp` keys and `# Citations`
+sections that the okf skill's migrator rewrites), top-level structure, and
 segments that should likely be excluded (build output, vendored deps, VCS, large
 binaries). It does NOT decide the verdict — it gives the agent signals; the
 fully/partially/none call is made with reference/decision-framework.md.
@@ -53,6 +55,9 @@ BINARY_EXT = {
 }
 SECRET_HINTS = re.compile(r"(^\.env|\.pem$|\.key$|id_rsa|secrets?\b|credential)", re.I)
 WIKILINK = re.compile(r"\[\[[^\]]+\]\]")
+OKF_VERSION_RE = re.compile(r"^okf_version\s*:\s*['\"]?([0-9.]+)['\"]?\s*$", re.M)
+LEGACY_TIMESTAMP_RE = re.compile(r"^timestamp\s*:", re.M)
+LEGACY_CITATIONS_RE = re.compile(r"^#{1,6}\s+Citations\s*$", re.M | re.I)
 LARGE_FILE = 5 * 1024 * 1024  # 5 MB
 
 
@@ -86,6 +91,8 @@ def scan(root: str, top_n: int):
     total_files = total_bytes = 0
     md_total = md_frontmatter = md_wikilinks = 0
     okf_version_seen = False
+    okf_version = None
+    legacy_timestamp = legacy_citations = 0
     signals, pruned, excludes, large = set(), set(), [], []
     code_files = doc_files = data_files = 0
 
@@ -131,20 +138,36 @@ def scan(root: str, top_n: int):
                 md_total += 1
                 if has_frontmatter(fp):
                     md_frontmatter += 1
+                    try:
+                        head = open(fp, encoding="utf-8", errors="ignore").read(200_000)
+                    except OSError:
+                        head = ""
                     if low == "index.md" and dirpath == root:
-                        try:
-                            head = open(fp, encoding="utf-8", errors="ignore").read(2000)
-                            if "okf_version" in head:
-                                okf_version_seen = True
-                        except OSError:
-                            pass
+                        vm = OKF_VERSION_RE.search(head)
+                        if vm:
+                            okf_version_seen = True
+                            okf_version = vm.group(1)
+                    elif low not in ("index.md", "log.md"):
+                        # OKF v0.1 leftovers (superseded in v0.2 by `generated` / `sources`).
+                        if LEGACY_TIMESTAMP_RE.search(head):
+                            legacy_timestamp += 1
+                        if LEGACY_CITATIONS_RE.search(head):
+                            legacy_citations += 1
                 if has_wikilinks(fp):
                     md_wikilinks += 1
 
     # Heuristic source-type guess.
     guess = []
     if okf_version_seen or (md_total and md_frontmatter / max(md_total, 1) > 0.6 and md_total > 2):
-        guess.append("existing/partial OKF bundle" if okf_version_seen else "markdown-with-frontmatter (bundle-like)")
+        if okf_version_seen:
+            label = f"existing/partial OKF bundle (okf_version {okf_version})"
+        elif legacy_timestamp or legacy_citations:
+            label = "existing/partial OKF bundle (v0.1-style, undeclared)"
+        else:
+            label = "markdown-with-frontmatter (bundle-like)"
+        guess.append(label)
+    if legacy_timestamp or legacy_citations:
+        guess.append("needs v0.1 -> v0.2 migration (okf skill: migrate_okf_v01_to_v02.py)")
     if any(s.startswith("second-brain") for s in signals) or (md_wikilinks and md_total and md_wikilinks / md_total > 0.3):
         guess.append("second brain (Obsidian/Logseq-style)")
     if any(s.startswith("docs-site") for s in signals):
@@ -167,6 +190,11 @@ def scan(root: str, top_n: int):
             "total": md_total, "with_frontmatter": md_frontmatter,
             "with_wikilinks": md_wikilinks,
         },
+        "okf": {
+            "okf_version": okf_version,
+            "legacy_v01_timestamp": legacy_timestamp,
+            "legacy_v01_citations": legacy_citations,
+        },
         "content_mix": {"code_files": code_files, "doc_files": doc_files,
                         "data_files": data_files},
         "signals": sorted(signals),
@@ -185,6 +213,11 @@ def report(r: dict) -> str:
     L.append(f"  total:       {r['total_files']} files, {r['total_bytes']/1024/1024:.1f} MB")
     m = r["markdown"]
     L.append(f"  markdown:    {m['total']} (.md), {m['with_frontmatter']} w/ frontmatter, {m['with_wikilinks']} w/ wikilinks")
+    o = r.get("okf") or {}
+    if o.get("okf_version") or o.get("legacy_v01_timestamp") or o.get("legacy_v01_citations"):
+        L.append(f"  okf:         okf_version={o.get('okf_version') or '(undeclared)'}, "
+                 f"v0.1 leftovers: {o.get('legacy_v01_timestamp', 0)} `timestamp`, "
+                 f"{o.get('legacy_v01_citations', 0)} `# Citations`")
     c = r["content_mix"]
     L.append(f"  mix:         {c['code_files']} code, {c['doc_files']} doc, {c['data_files']} data files")
     if r["signals"]:
@@ -227,6 +260,7 @@ def main(argv):
              "markdown": {"total": 1 if root.lower().endswith((".md", ".markdown", ".mdx")) else 0,
                           "with_frontmatter": int(has_frontmatter(root)),
                           "with_wikilinks": int(has_wikilinks(root))},
+             "okf": {"okf_version": None, "legacy_v01_timestamp": 0, "legacy_v01_citations": 0},
              "content_mix": {"code_files": 0, "doc_files": 1, "data_files": 0},
              "signals": [], "pruned_dirs": [], "likely_excludes": [],
              "large_files": [], "source_type_guess": ["single large document"],

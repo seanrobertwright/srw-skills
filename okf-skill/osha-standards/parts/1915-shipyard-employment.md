@@ -9,16 +9,25 @@ tags:
 - maritime
 - shipyard
 - standards
-timestamp: '2026-06-24T00:00:00+00:00'
+generated: { by: claude-code/okf-skill, at: 2026-06-24T00:00:00Z }
+sources:
+- id: osha-index
+  resource: https://www.osha.gov/laws-regs/regulations/standardnumber/1915
+  title: 29 CFR Part 1915 — OSHA standard number index
+- id: ecfr
+  resource: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1915
+  title: 29 CFR Part 1915 — eCFR (authoritative full text)
 ---
 
 # Overview
 
 29 CFR Part 1915 contains OSHA's **Shipyard Employment** standards, covering ship
 repair, shipbuilding, shipbreaking, and related employment. It is one of the three
-maritime standards Parts, alongside marine terminals (1917) and longshoring (1918).
+maritime standards Parts, alongside marine terminals (1917) and longshoring (1918).[^osha-index]
 
 # Subparts
+
+Subpart titles and section ranges follow the eCFR table of contents.[^ecfr]
 
 | Subpart | Title |
 |---------|-------|
@@ -44,7 +53,5 @@ maritime standards Parts, alongside marine terminals (1917) and longshoring (191
 - [Part 1917 — Marine Terminals](/parts/1917-marine-terminals.md) — adjacent maritime sector.
 - [Part 1918 — Longshoring](/parts/1918-longshoring.md) — adjacent maritime sector.
 
-# Citations
-
-[1] [29 CFR Part 1915 — OSHA standard number index](https://www.osha.gov/laws-regs/regulations/standardnumber/1915)
-[2] [29 CFR Part 1915 — eCFR (authoritative full text)](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1915)
+[^osha-index]: 29 CFR Part 1915 — OSHA standard number index
+[^ecfr]: 29 CFR Part 1915 — eCFR (authoritative full text)

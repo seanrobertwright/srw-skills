@@ -5,12 +5,16 @@ description: Share of customers with more than one completed order.
 tags:
 - metric
 - retention
-timestamp: '2026-06-24T00:00:00+00:00'
+generated: { by: claude-code/okf-skill, at: 2026-06-24T00:00:00Z }
+sources:
+- id: retention-glossary
+  resource: https://example.com/analytics/retention
+  title: Retention metrics glossary
 ---
 
 Repeat purchase rate is the fraction of customers who have placed more than one
 completed order, among all customers with at least one completed order. It is a
-simple retention signal.
+simple retention signal.[^retention-glossary]
 
 ```sql
 WITH per_customer AS (
@@ -29,6 +33,4 @@ FROM per_customer;
 - [Orders](/tables/orders.md) — source of order counts per customer.
 - [Customers](/tables/customers.md) — the population this rate is measured over.
 
-# Citations
-
-[1] [Retention metrics glossary](https://example.com/analytics/retention)
+[^retention-glossary]: Retention metrics glossary

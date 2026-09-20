@@ -4,7 +4,7 @@ RULES:
   - NO frontmatter, EXCEPT the bundle-ROOT index.md may declare okf_version.
     For the root index.md only, prepend:
       ---
-      okf_version: "0.1"
+      okf_version: "0.2"
       ---
   - Group links under headings. Each description should match the linked
     concept's `description` frontmatter (or the subdirectory's purpose).

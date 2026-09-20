@@ -1,24 +1,26 @@
 ---
 name: okf-ingest
 description: >-
-  Bring an existing source into Open Knowledge Format (OKF) compliance — a code
-  repository, a documentation set, an existing/partial knowledge bundle, or a
-  "second brain" (Obsidian vault, Logseq graph, Notion export, Markdown notes).
-  Use when the user wants to convert / ingest / migrate / onboard existing
-  content into OKF, make a repo or docs "OKF-compliant", or turn notes into a
-  knowledge bundle. The skill ANALYZES the source, SUMMARIZES what it found,
-  RECOMMENDS whether to convert fully, partially (derive a knowledge bundle), or
-  not at all, then QUERIES the user with concrete options and IMPLEMENTS the
-  choice non-destructively. Triggers on "okf-ingest", "convert to OKF", "ingest
-  into OKF", "make this OKF-compliant", "migrate my notes/repo/vault to OKF".
+  Bring an existing source into Open Knowledge Format (OKF) v0.2 compliance — a
+  code repository, a documentation set, an existing/partial knowledge bundle
+  (including a v0.1 bundle), or a "second brain" (Obsidian vault, Logseq graph,
+  Notion export, Markdown notes). Use when the user wants to convert / ingest /
+  migrate / onboard existing content into OKF, make a repo or docs
+  "OKF-compliant", or turn notes into a knowledge bundle. The skill ANALYZES the
+  source, SUMMARIZES what it found, RECOMMENDS whether to convert fully,
+  partially (derive a knowledge bundle), or not at all, then QUERIES the user
+  with concrete options and IMPLEMENTS the choice non-destructively, with
+  provenance recorded on every concept. Triggers on "okf-ingest", "convert to
+  OKF", "ingest into OKF", "make this OKF-compliant", "migrate my
+  notes/repo/vault to OKF".
 ---
 
 # okf-ingest — convert existing sources into OKF
 
-This skill turns material that already exists into a conformant OKF bundle. It is
-the counterpart to the **`okf`** skill: `okf` is the format authority (spec,
-templates, validator, produce/consume workflows); `okf-ingest` is the migration
-engine on top of it.
+This skill turns material that already exists into a conformant OKF v0.2 bundle.
+It is the counterpart to the **`okf`** skill: `okf` is the format authority (spec,
+templates, validator, migrator, produce/consume workflows); `okf-ingest` is the
+migration engine on top of it.
 
 **Always defer to the `okf` skill for the format itself.** Read its
 `reference/spec.md` for the normative rules, use its `templates/` when emitting
@@ -71,8 +73,10 @@ acquired copy if the input was a URL). Then:
   (Try `python`, then `py`, then the full interpreter path. It needs no
   dependencies.) It reports file/extension counts and sizes, markdown stats
   (how many have frontmatter, how many use `[[wikilinks]]`), detected
-  source-type signals, top-level structure, and segments that should likely be
-  excluded (build artifacts, vendored deps, binaries, secrets).
+  source-type signals, an `okf_version` if the root `index.md` declares one, a
+  count of v0.1 leftovers (`timestamp` keys, `# Citations` sections), top-level
+  structure, and segments that should likely be excluded (build artifacts,
+  vendored deps, binaries, secrets).
 - Supplement the scan by **reading** the high-signal files yourself: top-level
   `README`, any `docs/` entry points, existing frontmatter samples, config files
   that identify the source type (`mkdocs.yml`, `package.json`, `.obsidian/`,
@@ -84,8 +88,8 @@ acquired copy if the input was a URL). Then:
 
 Give the user a tight summary (not a file dump): source type, total volume,
 which parts are **knowledge-bearing** vs. operational/ephemeral, existing
-structure and metadata you can reuse, the natural concept groupings you see, and
-what you'd exclude. Keep it scannable.
+structure and metadata you can reuse (authors, dates — these become provenance),
+the natural concept groupings you see, and what you'd exclude. Keep it scannable.
 
 ## 3. Recommend
 
@@ -94,6 +98,8 @@ a verdict **per segment**, not just one global verdict. The three verdicts:
 
 - **Full conversion** — the source is already knowledge-as-markdown (existing/
   partial bundle, Obsidian/Logseq/Notion, a curated docs site). Map ~1:1 into OKF.
+  A v0.1 OKF bundle is a special case: run the `okf` skill's migrator, then
+  normalize.
 - **Partial / derived conversion** — a code repository or mixed repo. Do **not**
   convert source files into concepts; instead *extract* the knowledge about them
   (architecture overview, module/service catalog, API & schema docs, domain
@@ -134,14 +140,26 @@ conversions:
 
 - Emit concept docs from the `okf` skill's `templates/concept.md`. **Infer
   frontmatter**: choose a precise `type`, derive `title`/`description`, carry over
-  existing tags, set `timestamp` (use the real current date), and set `resource`
-  to the **source file path or URL** so provenance is preserved. Add a
-  `# Citations` entry pointing back to the origin.
+  existing tags, and set `resource` to the **source file path or URL** so the
+  concept points back at its origin.
+- **Record provenance on every concept** (OKF v0.2 §5):
+  - `generated: { by: claude-code/<your model id>, at: <now, UTC> }` — you wrote
+    the OKF form. In in-place mode, where the body is the author's untouched
+    text and you only added frontmatter, use the original author's
+    `human:<id>` instead if you know it.
+  - `sources:` with one entry for the origin document (`id`, `resource` = its
+    path/URL, `title`), plus `author: human:<id>` and `last_modified` when the
+    source carries them (frontmatter `author`/`updated`, git blame, file mtime as
+    a last resort). A note's own citations become further `sources` entries.
+  - Cite in the body with `[^id]` footnotes where the origin backs a claim; do
+    **not** emit a `# Citations` section (that is v0.1).
+  - Never add `verified`: an ingest confirms nothing. Use `status: draft` for
+    concepts you *synthesized* from code and could not check against docs.
 - Rewrite links into OKF form: convert `[[wikilinks]]` and source-relative links
   into bundle-relative (`/...`) markdown links. Tolerate/leave broken links
   (they're allowed) but list them in the report.
 - Generate `index.md` at every directory level and a root `log.md` with an
-  `**Initialization**` entry describing the ingest. Put `okf_version: "0.1"`
+  `**Initialization**` entry describing the ingest. Put `okf_version: "0.2"`
   only on the root `index.md`.
 - **Be non-destructive by default.** Sidecar mode writes a new tree and never
   touches the source. For in-place mode, confirm first, operate only on
@@ -151,8 +169,9 @@ conversions:
   If the scan flags any, exclude them and say so.
 
 Then **validate** (`okf` skill's `validate_okf.py`) and report: the output tree,
-a conversion log (converted / skipped / needs-human-review), and any broken links
-or low-confidence concepts the user should review.
+a conversion log (converted / skipped / needs-human-review), the trust summary
+(everything will be unverified — say so, and suggest who should verify what),
+and any broken links or low-confidence concepts the user should review.
 
 ## Notes
 

@@ -4,7 +4,9 @@ RULES:
   - Newest entries first.
   - Date headings are ISO 8601 YYYY-MM-DD (use the REAL current date).
   - Bold category words are conventional: **Initialization**, **Creation**,
-    **Update**, **Deprecation**.
+    **Update**, **Deprecation**, **Verified**.
+  - A log entry records the change; the concept's own `generated.at` /
+    `verified` / `status` frontmatter records the resulting state.
 Delete this comment block in real files.
 -->
 

@@ -8,7 +8,14 @@ tags:
 - 29 CFR 1926
 - construction
 - standards
-timestamp: '2026-06-24T00:00:00+00:00'
+generated: { by: claude-code/okf-skill, at: 2026-06-24T00:00:00Z }
+sources:
+- id: osha-index
+  resource: https://www.osha.gov/laws-regs/regulations/standardnumber/1926
+  title: 29 CFR Part 1926 — OSHA standard number index
+- id: ecfr
+  resource: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926
+  title: 29 CFR Part 1926 — eCFR (authoritative full text)
 ---
 
 # Overview
@@ -16,9 +23,11 @@ timestamp: '2026-06-24T00:00:00+00:00'
 29 CFR Part 1926 contains OSHA's **Construction** standards, applying to
 construction, alteration, and repair work. It is organized into subparts A–CC.
 Several topics overlap with general industry but carry construction-specific
-requirements (e.g., fall protection in Subpart M, scaffolds in Subpart L).
+requirements (e.g., fall protection in Subpart M, scaffolds in Subpart L).[^osha-index]
 
 # Subparts
+
+Subpart titles and section ranges follow the eCFR table of contents.[^ecfr]
 
 | Subpart | Title | Sections |
 |---------|-------|----------|
@@ -66,7 +75,5 @@ requirements (e.g., fall protection in Subpart M, scaffolds in Subpart L).
 - [How OSHA standards are organized](/references/how-osha-standards-are-organized.md)
   — explains when construction standards apply versus general industry.
 
-# Citations
-
-[1] [29 CFR Part 1926 — OSHA standard number index](https://www.osha.gov/laws-regs/regulations/standardnumber/1926)
-[2] [29 CFR Part 1926 — eCFR (authoritative full text)](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926)
+[^osha-index]: 29 CFR Part 1926 — OSHA standard number index
+[^ecfr]: 29 CFR Part 1926 — eCFR (authoritative full text)

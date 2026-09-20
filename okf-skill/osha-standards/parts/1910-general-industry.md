@@ -8,7 +8,14 @@ tags:
 - 29 CFR 1910
 - general industry
 - standards
-timestamp: '2026-06-24T00:00:00+00:00'
+generated: { by: claude-code/okf-skill, at: 2026-06-24T00:00:00Z }
+sources:
+- id: osha-index
+  resource: https://www.osha.gov/laws-regs/regulations/standardnumber/1910
+  title: 29 CFR Part 1910 — OSHA standard number index
+- id: ecfr
+  resource: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910
+  title: 29 CFR Part 1910 — eCFR (authoritative full text)
 ---
 
 # Overview
@@ -17,9 +24,11 @@ timestamp: '2026-06-24T00:00:00+00:00'
 of standards, applying to most private-sector workplaces that are not construction,
 maritime, or agriculture. It is organized into subparts A–Z; substantive hazard
 standards run from Subpart D onward, with Subpart Z covering specific toxic and
-hazardous substances (including the permissible exposure limit tables).
+hazardous substances (including the permissible exposure limit tables).[^osha-index]
 
 # Subparts
+
+Subpart titles and section ranges follow the eCFR table of contents.[^ecfr]
 
 | Subpart | Title | Sections |
 |---------|-------|----------|
@@ -66,7 +75,5 @@ hazardous substances (including the permissible exposure limit tables).
 - [How OSHA standards are organized](/references/how-osha-standards-are-organized.md)
   — explains horizontal vs. vertical standards and when 1910 applies.
 
-# Citations
-
-[1] [29 CFR Part 1910 — OSHA standard number index](https://www.osha.gov/laws-regs/regulations/standardnumber/1910)
-[2] [29 CFR Part 1910 — eCFR (authoritative full text)](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910)
+[^osha-index]: 29 CFR Part 1910 — OSHA standard number index
+[^ecfr]: 29 CFR Part 1910 — eCFR (authoritative full text)

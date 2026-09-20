@@ -8,7 +8,14 @@ tags:
 - 29 CFR 1928
 - agriculture
 - standards
-timestamp: '2026-06-24T00:00:00+00:00'
+generated: { by: claude-code/okf-skill, at: 2026-06-24T00:00:00Z }
+sources:
+- id: osha-index
+  resource: https://www.osha.gov/laws-regs/regulations/standardnumber/1928
+  title: 29 CFR Part 1928 — OSHA standard number index
+- id: ecfr
+  resource: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1928
+  title: 29 CFR Part 1928 — eCFR (authoritative full text)
 ---
 
 # Overview
@@ -17,9 +24,11 @@ timestamp: '2026-06-24T00:00:00+00:00'
 small: most agricultural hazards are addressed through a few targeted subparts
 (notably roll-over protective structures for tractors), with many subpart letters
 reserved. Some general industry (Part 1910) standards are incorporated by
-reference where applicable.
+reference where applicable.[^osha-index]
 
 # Subparts
+
+Subpart titles and section ranges follow the eCFR table of contents.[^ecfr]
 
 | Subpart | Title |
 |---------|-------|
@@ -38,7 +47,5 @@ reference where applicable.
   standards are made applicable to agriculture by Subpart B.
 - [How OSHA standards are organized](/references/how-osha-standards-are-organized.md)
 
-# Citations
-
-[1] [29 CFR Part 1928 — OSHA standard number index](https://www.osha.gov/laws-regs/regulations/standardnumber/1928)
-[2] [29 CFR Part 1928 — eCFR (authoritative full text)](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1928)
+[^osha-index]: 29 CFR Part 1928 — OSHA standard number index
+[^ecfr]: 29 CFR Part 1928 — eCFR (authoritative full text)

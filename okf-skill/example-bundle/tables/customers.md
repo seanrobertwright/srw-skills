@@ -7,7 +7,11 @@ tags:
 - customers
 - ecommerce
 - accounts
-timestamp: '2026-06-24T00:00:00+00:00'
+generated: { by: claude-code/okf-skill, at: 2026-06-24T00:00:00Z }
+sources:
+- id: customers-dictionary
+  resource: https://example.com/docs/customers
+  title: Customer data dictionary
 ---
 
 # Overview
@@ -17,6 +21,8 @@ that orders are attributed to, and the basis for any per-customer aggregation
 such as repeat-purchase behaviour.
 
 # Schema
+
+Column definitions follow the customer data dictionary.[^customers-dictionary]
 
 - `customer_id` (STRING): Primary key. Unique identifier for the customer.
 - `email` (STRING): Account email address (lowercased).
@@ -41,6 +47,4 @@ ORDER BY month;
 - [Repeat Purchase Rate](/references/metrics/repeat_purchase_rate.md) — metric
   computed over customers and their order counts.
 
-# Citations
-
-[1] [Customer data dictionary](https://example.com/docs/customers)
+[^customers-dictionary]: Customer data dictionary

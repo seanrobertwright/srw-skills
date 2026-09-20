@@ -19,7 +19,10 @@ Rate each High / Medium / Low:
 4. **Stability** — does the content change slowly (good to snapshot) or churn daily
    (a static snapshot rots fast)?
 5. **Provenance/authority** — is this the source of truth, or a stale copy of
-   something better maintained elsewhere?
+   something better maintained elsewhere? Does it carry an author and a
+   modified date you can record as `sources[].author` / `last_modified`? A
+   segment with no recoverable provenance converts to `status: draft` concepts
+   at best.
 
 ## Step 2 — Map scores to a verdict
 
@@ -61,8 +64,9 @@ skip the rest") to offer first in the AskUserQuestion step.
 ## Default recommendations by source type
 
 - **Existing/partial OKF bundle** → Full (normalize to compliance: add missing
-  `type`, fix `index.md`/`log.md`, repair links). Often the cheapest, highest-value
-  ingest.
+  `type`, fix `index.md`/`log.md`, repair links). A v0.1 bundle (`timestamp`,
+  `# Citations`, `okf_version: "0.1"`) goes through the `okf` skill's
+  `migrate_okf_v01_to_v02.py` first. Often the cheapest, highest-value ingest.
 - **Second brain** (Obsidian/Logseq/Notion/plain notes) → Full, **Sidecar** by
   default (convert a copy; offer in-place only if they want to OKF-ify the vault
   itself).

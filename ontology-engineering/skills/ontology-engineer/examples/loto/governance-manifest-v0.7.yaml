@@ -1,0 +1,102 @@
+governance:
+  id: GOVERNANCE-RUN-LOTO-V07-DEMO
+  label: Fictional enterprise governance review of LOTO conclusions and findings
+  governance_date: '2026-08-25'
+  policy_id: LOTO-GOVERNANCE-POLICY-V0.7
+
+reviewers:
+  - id: REVIEWER-SAFETY-MGR
+    label: Fictional EH&S Manager
+    role: ehs_manager
+    qualifications:
+      - {code: loto_governance_reviewer, status: active, valid_from: '2026-01-01', valid_until: '2027-12-31', basis: Fictional governance delegation}
+      - {code: finding_closure_reviewer, status: active, valid_from: '2026-01-01', valid_until: '2027-12-31', basis: Fictional finding verification authority}
+  - id: REVIEWER-OPS-MGR
+    label: Fictional Operations Manager
+    role: operations_manager
+    qualifications:
+      - {code: loto_governance_reviewer, status: active, valid_from: '2026-01-01', valid_until: '2027-12-31', basis: Fictional operational governance delegation}
+      - {code: finding_remediation_owner, status: active, valid_from: '2026-01-01', valid_until: '2027-12-31', basis: Fictional corrective-action ownership authority}
+  - id: REVIEWER-INDEPENDENT-AUDITOR
+    label: Fictional Independent Safety Auditor
+    role: independent_auditor
+    qualifications:
+      - {code: loto_governance_reviewer, status: active, valid_from: '2026-01-01', valid_until: '2027-12-31', basis: Fictional independent governance qualification}
+      - {code: finding_closure_reviewer, status: active, valid_from: '2026-01-01', valid_until: '2027-12-31', basis: Fictional independent closure verification authority}
+  - id: REVIEWER-GOV-DIRECTOR
+    label: Fictional Governance Director
+    role: governance_director
+    qualifications:
+      - {code: governance_reconciler, status: active, valid_from: '2026-01-01', valid_until: '2027-12-31', basis: Fictional authority to reconcile contested governance cases}
+
+conclusion_cases:
+  - id: GOVCASE7-JANE-TRAINING
+    assessment_id: OA5-AUTH-TRAINING
+    votes:
+      - id: GOVVOTE7-JANE-SAFETY
+        reviewer_id: REVIEWER-SAFETY-MGR
+        vote: approve
+        rationale: Reviewed evidence and conclusion are adequate for governance approval.
+        attestation: {method: typed_acknowledgement, signed_at: '2026-08-25T15:20:00-04:00', statement: I attest that I independently reviewed the governed conclusion and supporting reviewed state.}
+
+  - id: GOVCASE7-ANNUAL-INSPECTION
+    assessment_id: OA5-ANNUAL-INSPECTION
+    votes:
+      - id: GOVVOTE7-INSPECTION-SAFETY
+        reviewer_id: REVIEWER-SAFETY-MGR
+        vote: approve
+        rationale: The reviewer-level noncompliance conclusion is supported by the governed record.
+        attestation: {method: typed_acknowledgement, signed_at: '2026-08-25T15:25:00-04:00', statement: I attest that I independently reviewed the governed conclusion and supporting reviewed state.}
+      - id: GOVVOTE7-INSPECTION-OPS
+        reviewer_id: REVIEWER-OPS-MGR
+        vote: approve
+        rationale: Operations independently concurs with the adverse conclusion and accepts organizational accountability.
+        attestation: {method: typed_acknowledgement, signed_at: '2026-08-25T15:27:00-04:00', statement: I attest that I independently reviewed the governed conclusion and supporting reviewed state.}
+
+  - id: GOVCASE7-VERIFY-ISOLATION
+    assessment_id: OA5-VERIFY-ISOLATION
+    votes:
+      - id: GOVVOTE7-VERIFY-SAFETY
+        reviewer_id: REVIEWER-SAFETY-MGR
+        vote: approve
+        rationale: The reviewed procedure supports the compliant conclusion.
+        attestation: {method: typed_acknowledgement, signed_at: '2026-08-25T15:30:00-04:00', statement: I attest that I independently reviewed the governed conclusion and supporting reviewed state.}
+      - id: GOVVOTE7-VERIFY-AUDITOR
+        reviewer_id: REVIEWER-INDEPENDENT-AUDITOR
+        vote: reject
+        rationale: Independent auditor requests direct observation before organizational assurance is granted.
+        attestation: {method: typed_acknowledgement, signed_at: '2026-08-25T15:32:00-04:00', statement: I attest that I independently reviewed the governed conclusion and supporting reviewed state.}
+    reconciliation:
+      id: GOVRECON7-VERIFY
+      reviewer_id: REVIEWER-GOV-DIRECTOR
+      action: needs_more_evidence
+      rationale: Conflicting qualified votes are preserved; the case remains unresolved pending direct observation evidence.
+      attestation: {method: typed_acknowledgement, signed_at: '2026-08-25T15:35:00-04:00', statement: I attest that this reconciliation records the governance disposition of the contested case.}
+
+finding_workflows:
+  - id: GOVFIND7-INSPECTION
+    finding_id: FIND-INSPECTION-OVERDUE
+    severity: high
+    owner_id: REVIEWER-OPS-MGR
+    actions:
+      - {state: accepted, date: '2026-08-25', rationale: Operations accepts the overdue-inspection finding.}
+      - {state: remediation_in_progress, date: '2026-08-25', rationale: A new periodic inspection was scheduled and completed.}
+      - {state: remediated, date: '2026-08-25', rationale: Reviewed 2026 periodic-inspection evidence is available., evidence_refs: [EVID7-INSPECTION-2026]}
+    closure_votes:
+      - id: GOVCLOSE7-INSPECTION-SAFETY
+        reviewer_id: REVIEWER-SAFETY-MGR
+        vote: approve
+        rationale: Closure evidence demonstrates a current periodic inspection.
+        attestation: {method: typed_acknowledgement, signed_at: '2026-08-25T15:40:00-04:00', statement: I attest that I reviewed the remediation evidence and support closure.}
+      - id: GOVCLOSE7-INSPECTION-AUDITOR
+        reviewer_id: REVIEWER-INDEPENDENT-AUDITOR
+        vote: approve
+        rationale: Independent verification supports closure of the finding.
+        attestation: {method: typed_acknowledgement, signed_at: '2026-08-25T15:42:00-04:00', statement: I attest that I independently reviewed the remediation evidence and support closure.}
+
+  - id: GOVFIND7-AFFECTED-EVIDENCE
+    finding_id: FIND-AFFECTED-EVIDENCE
+    severity: medium
+    owner_id: REVIEWER-OPS-MGR
+    actions:
+      - {state: accepted, date: '2026-08-25', rationale: The evidence gap is accepted and remains open pending an authoritative training export.}

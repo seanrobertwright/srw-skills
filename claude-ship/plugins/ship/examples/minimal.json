@@ -1,0 +1,11 @@
+{
+  "gate": {
+    "full": "npm test"
+  },
+  "prePush": ["npm run lint"],
+  "merge": {
+    "strategy": "squash",
+    "admin": false,
+    "deleteBranch": true
+  }
+}

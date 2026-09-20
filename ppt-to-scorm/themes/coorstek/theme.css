@@ -1,0 +1,11 @@
+/* CoorsTek brand theme — from CoorsTek Brand & Style Guide v6 (Oct 2025).
+   Copied into each package as css/theme.css. Swap this file to re-brand. */
+:root {
+  --brand-primary: #DA291C;   /* CoorsTek Red — anchor color */
+  --brand-dark:    #545759;   /* dark grey — primary text */
+  --brand-mid:     #898D8D;   /* mid grey — secondary text */
+  --brand-light:   #DCDCDC;   /* light grey — borders */
+  --brand-bg:      #F4F5F5;   /* near-white — background */
+  --ok-green:      #4C8C2B;   /* readable status green */
+  --brand-font: Arial, Helvetica, sans-serif;
+}

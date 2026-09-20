@@ -1,0 +1,260 @@
+catalog:
+  id: OSHA-1910.147-CORE
+  name: OSHA 29 CFR 1910.147 Core Requirement Catalog
+  version: 0.2.0
+  status: verified-source-model
+  verified_date: 2026-08-25
+  scope_note: >
+    Atomic requirement subset for the LOTO vertical slice. This catalog intentionally
+    does not yet model every special-case provision in 1910.147(f).
+
+sources:
+  - id: SRC-OSHA-1910-147
+    title: 29 CFR 1910.147 - The control of hazardous energy (lockout/tagout)
+    type: regulation
+    authority: Occupational Safety and Health Administration
+    authority_level: primary
+    url: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147
+    retrieved_date: 2026-08-25
+
+requirements:
+  - id: REQ-LOTO-001
+    type: Requirement
+    label: Servicing and maintenance applicability
+    section: 1910.147(a)(1)(i)
+    category: applicability
+    statement: The standard covers servicing and maintenance where unexpected energization, startup, or release of stored energy could cause injury.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-002
+    type: Requirement
+    label: Normal-production servicing trigger
+    section: 1910.147(a)(2)(ii)
+    category: applicability
+    statement: Servicing during normal production is covered when guards or safety devices must be removed or bypassed, or a body part enters a point of operation or associated danger zone, subject to the stated minor-servicing exception.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-003
+    type: Requirement
+    label: Energy control program
+    section: 1910.147(c)(1)
+    category: program
+    statement: Establish an energy control program consisting of procedures, employee training, and periodic inspections so covered equipment is isolated and rendered inoperative before servicing or maintenance.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-004
+    type: Requirement
+    label: Use lockout when device is capable of lockout
+    section: 1910.147(c)(2)(ii)
+    category: control-selection
+    statement: Use lockout when the energy-isolating device is capable of being locked out unless equivalent full employee protection through tagout is demonstrated.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-005
+    type: Requirement
+    label: Develop, document, and use energy control procedures
+    section: 1910.147(c)(4)(i)
+    category: procedure
+    statement: Develop, document, and utilize procedures for control of potentially hazardous energy for covered activities, subject to the standard's limited documentation exception.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-006
+    type: Requirement
+    label: Procedure intended use
+    section: 1910.147(c)(4)(ii)(A)
+    category: procedure-content
+    statement: The procedure must include a specific statement of intended use.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-007
+    type: Requirement
+    label: Procedure shutdown and isolation steps
+    section: 1910.147(c)(4)(ii)(B)
+    category: procedure-content
+    statement: The procedure must include specific steps for shutdown, isolation, blocking, and securing equipment to control hazardous energy.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-008
+    type: Requirement
+    label: Procedure device placement, removal, and transfer
+    section: 1910.147(c)(4)(ii)(C)
+    category: procedure-content
+    statement: The procedure must include specific steps and responsibilities for placement, removal, and transfer of lockout or tagout devices.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-009
+    type: Requirement
+    label: Procedure verification requirements
+    section: 1910.147(c)(4)(ii)(D)
+    category: procedure-content
+    statement: The procedure must include specific requirements for testing equipment to determine and verify the effectiveness of energy control measures.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-010
+    type: Requirement
+    label: Annual periodic inspection
+    section: 1910.147(c)(6)(i)
+    category: inspection
+    statement: Conduct a periodic inspection of each energy control procedure at least annually to ensure the procedure and standard requirements are being followed.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-011
+    type: Requirement
+    label: Independent authorized inspector
+    section: 1910.147(c)(6)(i)(A)
+    category: inspection
+    statement: The periodic inspection must be performed by an authorized employee other than the employee or employees using the procedure being inspected.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-012
+    type: Requirement
+    label: Correct inspection deviations
+    section: 1910.147(c)(6)(i)(B)
+    category: inspection
+    statement: Conduct the inspection to correct identified deviations or inadequacies.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-013
+    type: Requirement
+    label: Lockout responsibility review
+    section: 1910.147(c)(6)(i)(C)
+    category: inspection
+    statement: Where lockout is used, review each authorized employee's responsibilities under the inspected energy control procedure.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-014
+    type: Requirement
+    label: Periodic inspection certification
+    section: 1910.147(c)(6)(ii)
+    category: inspection-record
+    statement: Certify periodic inspections and identify the equipment, inspection date, employees included, and person performing the inspection.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-015
+    type: Requirement
+    label: Energy control training program
+    section: 1910.147(c)(7)(i)
+    category: training
+    statement: Provide training so employees understand the purpose and function of the energy control program and acquire required knowledge and skills.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-016
+    type: Requirement
+    label: Authorized employee training
+    section: 1910.147(c)(7)(i)(A)
+    category: training
+    statement: Train each authorized employee to recognize applicable hazardous energy sources, energy type and magnitude, and methods and means for isolation and control.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-017
+    type: Requirement
+    label: Affected employee instruction
+    section: 1910.147(c)(7)(i)(B)
+    category: training
+    statement: Instruct each affected employee in the purpose and use of the energy control procedure.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-018
+    type: Requirement
+    label: Other employee instruction
+    section: 1910.147(c)(7)(i)(C)
+    category: training
+    statement: Instruct other employees working where energy-control procedures may be used about the procedure and the prohibition on restarting or reenergizing locked or tagged equipment.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-019
+    type: Requirement
+    label: Retraining triggers
+    section: 1910.147(c)(7)(iii)(A)-(C)
+    category: training
+    statement: Retrain authorized and affected employees when assignments, equipment, processes, hazards, or procedures change, or when inspections or other information reveal knowledge or use deficiencies.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-020
+    type: Requirement
+    label: Training certification
+    section: 1910.147(c)(7)(iv)
+    category: training-record
+    statement: Certify that training is accomplished and current, including each employee's name and training dates.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-021
+    type: Requirement
+    label: Authorized employees perform energy isolation
+    section: 1910.147(c)(8)
+    category: authorization
+    statement: Lockout or tagout must be performed only by authorized employees performing the servicing or maintenance.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-022
+    type: Requirement
+    label: Affected employee notification
+    section: 1910.147(c)(9)
+    category: communication
+    statement: Notify affected employees before lockout or tagout controls are applied and after they are removed.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-023
+    type: Requirement
+    label: Preparation for shutdown
+    section: 1910.147(d)(1)
+    category: application-sequence
+    statement: Before shutdown, the authorized employee must know the energy type and magnitude, hazards, and control method or means.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-024
+    type: Requirement
+    label: Orderly machine shutdown
+    section: 1910.147(d)(2)
+    category: application-sequence
+    statement: Shut down equipment using established procedures and an orderly shutdown that avoids additional or increased hazards.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-025
+    type: Requirement
+    label: Isolate all required energy sources
+    section: 1910.147(d)(3)
+    category: application-sequence
+    statement: Physically locate and operate all energy-isolating devices needed to isolate equipment from its energy sources.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-026
+    type: Requirement
+    label: Apply devices to each isolating device
+    section: 1910.147(d)(4)(i)
+    category: application-sequence
+    statement: Authorized employees must affix lockout or tagout devices to each energy-isolating device.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-027
+    type: Requirement
+    label: Render stored energy safe
+    section: 1910.147(d)(5)(i)
+    category: stored-energy
+    statement: After lockout or tagout is applied, relieve, disconnect, restrain, or otherwise render safe all potentially hazardous stored or residual energy.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-028
+    type: Requirement
+    label: Continue verification for reaccumulating energy
+    section: 1910.147(d)(5)(ii)
+    category: stored-energy
+    statement: Where hazardous stored energy may reaccumulate, continue verification until servicing is complete or reaccumulation is no longer possible.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-029
+    type: Requirement
+    label: Verify isolation before work
+    section: 1910.147(d)(6)
+    category: verification
+    statement: Before work begins, the authorized employee must verify that equipment isolation and deenergization have been accomplished.
+    source_id: SRC-OSHA-1910-147
+    normative: true
+  - id: REQ-LOTO-030
+    type: Requirement
+    label: Release from lockout safely
+    section: 1910.147(e)(1)-(3)
+    category: release
+    statement: Before restoring energy, inspect the work area, safely position employees, notify affected employees, and remove devices in accordance with the standard's removal rules.
+    source_id: SRC-OSHA-1910-147
+    normative: true

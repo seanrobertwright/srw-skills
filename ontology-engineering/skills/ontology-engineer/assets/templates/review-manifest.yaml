@@ -1,0 +1,62 @@
+review:
+  id: REVIEW-RUN-001
+  label: Reviewed-state materialization run
+  review_date: YYYY-MM-DD
+  policy_id: REVIEW-POLICY-ID
+  source_ingestion_run: INGESTION-RUN-ID
+
+reviewers:
+  - id: REVIEWER-001
+    label: Qualified reviewer
+    role: domain_reviewer
+    qualifications:
+      - code: domain_reviewer
+        status: active
+        valid_from: YYYY-MM-DD
+        valid_until: YYYY-MM-DD
+        basis: Qualification source or authorization basis
+
+collection_decisions:
+  - id: RD-COL-001
+    target_id: EVIDENCE-COLLECTION-ID
+    reviewer_id: REVIEWER-001
+    action: accept # accept | reject | downgrade
+    # coverage_override: partial # required for downgrade; cannot upgrade
+    rationale: Why this evidence scope is accepted/rejected/downgraded
+
+entity_decisions:
+  - id: RD-ENTITY-001
+    target_id: EXTRACTED-ENTITY-ID
+    reviewer_id: REVIEWER-001
+    action: accept # accept | reject | correct
+    # corrections:
+    #   property_name: corrected_value
+    rationale: Review rationale with source reference as appropriate
+
+assertion_decisions:
+  - id: RD-ASSERTION-001
+    target_id: EXTRACTED-ASSERTION-ID
+    reviewer_id: REVIEWER-001
+    action: accept # accept | reject | correct
+    # correction:
+    #   subject: CORRECTED-SUBJECT-ID
+    #   predicate: corrected_predicate
+    #   object: CORRECTED-OBJECT-ID
+    rationale: Review rationale
+
+assessment_decisions:
+  - id: RD-ASSESSMENT-001
+    target_id: OBLIGATION-ASSESSMENT-ID
+    reviewer_id: REVIEWER-001
+    action: needs_more_evidence # approve | reject | needs_more_evidence
+    rationale: Review rationale
+
+supersessions:
+  - id: RD-SUPERSESSION-001
+    reviewer_id: REVIEWER-001
+    replacement_id: CURRENT-MODELED-OBJECT-ID
+    # prior_id: PRIOR-MODELED-OBJECT-ID
+    prior_external_id: PRIOR-EXTERNAL-ID
+    prior_uri: source://prior/revision
+    action: confirm_supersession
+    rationale: Why the replacement supersedes the prior revision/state

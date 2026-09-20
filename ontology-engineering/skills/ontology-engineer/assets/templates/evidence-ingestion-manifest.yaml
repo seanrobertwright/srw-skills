@@ -1,0 +1,77 @@
+ingestion:
+  id: RUN-EXAMPLE
+  label: Example evidence extraction run
+  run_date: 'YYYY-MM-DD'
+  extractor: ontology-engineer-agent
+  extractor_version: 'version-or-model'
+  schema_version: '0.5.0'
+  ontology_id: generated-evidence-overlay
+  ontology_name: Generated Evidence Overlay
+
+collections:
+  - id: COL-001
+    label: Bounded evidence collection
+    requested_coverage: unknown
+    acquisition_method: ad_hoc_upload
+    bounded_scope: Describe exactly what this collection is intended to contain.
+    coverage_basis: Explain how coverage was established. Do not claim completeness from search/RAG alone.
+    expected_item_count: null
+    received_item_count: null
+    source_system: null
+    retrieval_query: null
+    coverage_asserted_by: null
+
+documents:
+  - id: DOC-001
+    collection_id: COL-001
+    title: Example source document
+    document_type: procedure
+    evidence_type: procedure_index
+    source_type: internal-document
+    authority_level: internal-record
+    revision: null
+    effective_date: null
+    retrieved_date: 'YYYY-MM-DD'
+    source_uri: null
+    sha256: null
+    normalized_sections: []
+    evidence_properties: {}
+    fragments:
+      - id: FRAG-DOC-001-001
+        locator: page/section/row/cell locator
+        page: null
+        section: null
+        heading: null
+        row: null
+        cell_range: null
+        normalized_claim: Concise normalized claim, not a large copied passage.
+        normalized_values: {}
+        text_digest: null
+        confidence: null
+
+entities:
+  - id: CANDIDATE-ENTITY-001
+    type: ExistingOntologyClass
+    label: Candidate extracted entity
+    source_document_id: DOC-001
+    source_locator: page/section/row/cell locator
+    confidence: null
+    properties: {}
+
+facts:
+  - id: CANDIDATE-FACT-001
+    subject: EXISTING-OR-CANDIDATE-SUBJECT
+    predicate: existing_predicate
+    object: EXISTING-OR-CANDIDATE-OBJECT
+    source_document_id: DOC-001
+    source_locator: page/section/row/cell locator
+    confidence: null
+
+assessments:
+  - id: OA-INGESTED-001
+    label: Computed assessment requested from ingested evidence
+    requirement: REQ-EXAMPLE
+    subjects: [SUBJECT-001]
+    applicability_rule: APP-EXAMPLE
+    evidence_profile: EVP-EXAMPLE
+    evidence_collections: [COL-001]

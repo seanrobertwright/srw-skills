@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-ship",
+  "description": "Sean Wright's Claude Code command set: the lril second-brain workflow commands, plus a self-contained ship pipeline that takes finished work to a merged PR.",
+  "owner": {
+    "name": "Sean Wright",
+    "email": "seanrobertwright@gmail.com"
+  },
+  "metadata": {
+    "description": "Two plugins in one marketplace: `lril` (the full command set) and `ship` (the post-execute pipeline).",
+    "version": "0.3.0"
+  },
+  "plugins": [
+    {
+      "name": "ship",
+      "source": "./plugins/ship",
+      "description": "Self-contained ship pipeline: commit → code-review → report → PR → CI → deep review → merge, with a user-controlled triage gate at every review pass. Repo-agnostic; reads a per-repo profile.",
+      "category": "workflow",
+      "tags": ["workflow", "pull-request", "code-review", "ci", "release"]
+    },
+    {
+      "name": "lril",
+      "source": "./plugins/lril",
+      "description": "The full second-brain command set — planning (/lril:plan-feature), execution (/lril:execute), review, PRD/spec authoring, content, writing and validation commands.",
+      "category": "workflow",
+      "tags": ["workflow", "planning", "code-review", "writing", "second-brain"]
+    }
+  ]
+}

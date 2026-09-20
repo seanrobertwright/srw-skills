@@ -1,0 +1,21 @@
+ontology:
+  id: replace-me
+  name: Replace Me
+  version: 0.1.0
+  status: draft
+  domain: replace-me
+  purpose: Describe the decisions and questions this ontology supports.
+
+scope:
+  in_scope: []
+  out_of_scope: []
+  users: []
+  decisions_supported: []
+
+competency_questions: []
+classes: []
+predicates: []
+sources: []
+instances: []
+assertions: []
+rules: []

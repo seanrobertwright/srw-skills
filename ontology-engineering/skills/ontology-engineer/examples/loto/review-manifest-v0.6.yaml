@@ -1,0 +1,116 @@
+review:
+  id: REVIEW-RUN-LOTO-V06-DEMO
+  label: Fictional qualified review of LOTO v0.5 ingestion and evaluation
+  review_date: '2026-08-25'
+  policy_id: LOTO-REVIEW-POLICY-V0.6
+  source_ingestion_run: RUN-LOTO-V05-DEMO
+
+reviewers:
+  - id: REVIEWER-SAFETY-MGR
+    label: Fictional EH&S Manager Reviewer
+    role: ehs_manager
+    qualifications:
+      - code: loto_domain_reviewer
+        status: active
+        valid_from: '2026-01-01'
+        valid_until: '2027-12-31'
+        basis: Fictional documented LOTO subject-matter qualification
+      - code: evidence_scope_reviewer
+        status: active
+        valid_from: '2026-01-01'
+        valid_until: '2027-12-31'
+        basis: Fictional authority to assess bounded evidence populations
+      - code: loto_compliance_reviewer
+        status: active
+        valid_from: '2026-01-01'
+        valid_until: '2027-12-31'
+        basis: Fictional delegated authority to review LOTO compliance assessments
+      - code: document_control_reviewer
+        status: active
+        valid_from: '2026-01-01'
+        valid_until: '2027-12-31'
+        basis: Fictional authority to review controlled-document revision status
+
+collection_decisions:
+  - id: RD6-COL-PROCEDURE
+    target_id: COL5-PROCEDURE-R4
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: accept
+    rationale: The controlled-document export and bounded revision scope support the ingestion coverage state.
+  - id: RD6-COL-TRAINING
+    target_id: COL5-TRAINING-SEARCH
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: accept
+    rationale: The semantic-search result set is accepted as partial evidence only; it is not exhaustive.
+  - id: RD6-COL-INSPECTION
+    target_id: COL5-INSPECTION-REGISTER
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: accept
+    rationale: The authoritative register snapshot is accepted as complete for the stated procedure/date scope.
+
+entity_decisions:
+  - id: RD6-ENTITY-JANE-TRAINING
+    target_id: TRN5-JANE-2026
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: accept
+    rationale: The extracted training-record fields match the source fragment.
+  - id: RD6-ENTITY-INSPECTION
+    target_id: INSP5-2025-COATER-002
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: correct
+    corrections:
+      certification_complete: false
+    rationale: Fictional review found the certification-complete checkbox was misread during extraction; the reviewed projection corrects the candidate without altering the immutable ingestion layer.
+
+assertion_decisions:
+  - id: RD6-A-JANE-TRAINING
+    target_id: ING5-A-JANE-TRAINING
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: accept
+    rationale: The employee-to-training relationship is supported by the reviewed training record.
+  - id: RD6-A-JANE-ROLE
+    target_id: ING5-A-JANE-ROLE
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: accept
+    rationale: The training record is for the authorized-employee role.
+  - id: RD6-A-PROC-INSPECTION
+    target_id: ING5-A-PROC-INSPECTION
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: accept
+    rationale: The inspection register record is scoped to LOTO-COATER-002 Rev 4.
+
+assessment_decisions:
+  - id: RD6-OA-AUTH-TRAINING
+    target_id: OA5-AUTH-TRAINING
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: approve
+    rationale: The computed positive candidate is supported by sufficient evidence and accepted reviewed facts.
+  - id: RD6-OA-AFFECTED-TRAINING
+    target_id: OA5-AFFECTED-TRAINING
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: needs_more_evidence
+    rationale: Training retrieval is partial, so absence of a Bob record cannot support a final conclusion.
+  - id: RD6-OA-ANNUAL-INSPECTION
+    target_id: OA5-ANNUAL-INSPECTION
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: approve
+    rationale: The complete bounded register shows the latest inspection is outside the modeled annual interval.
+  - id: RD6-OA-STORED-ENERGY
+    target_id: OA5-STORED-ENERGY
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: reject
+    rationale: Reviewer rejects finalization pending a physical machine verification of how stored web tension is restrained; the computed candidate remains preserved but is not promoted.
+  - id: RD6-OA-VERIFY-ISOLATION
+    target_id: OA5-VERIFY-ISOLATION
+    reviewer_id: REVIEWER-SAFETY-MGR
+    action: approve
+    rationale: The reviewed controlled procedure contains a verification step and the evidence criterion is sufficient.
+
+supersessions:
+  - id: RD6-SUPERSESSION-PROC-R4
+    reviewer_id: REVIEWER-SAFETY-MGR
+    replacement_id: ART-DOC5-LOTO-COATER-002-R4
+    prior_external_id: DOC-LOTO-COATER-002-R3
+    prior_uri: fictional://document-control/LOTO-COATER-002/rev3
+    action: confirm_supersession
+    rationale: Fictional document control identifies Rev 4 as superseding Rev 3.

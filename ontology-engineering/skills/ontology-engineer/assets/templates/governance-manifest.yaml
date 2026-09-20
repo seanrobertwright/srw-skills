@@ -1,0 +1,61 @@
+governance:
+  id: GOVERNANCE-RUN-001
+  label: Governance review
+  governance_date: YYYY-MM-DD
+  policy_id: GOVERNANCE-POLICY-ID
+
+reviewers:
+  - id: REVIEWER-001
+    label: Reviewer name or stable identity
+    role: ehs_manager
+    qualifications:
+      - code: governance_reviewer
+        status: active
+        valid_from: YYYY-MM-DD
+        valid_until: YYYY-MM-DD
+        basis: Documented delegation or qualification basis
+
+conclusion_cases:
+  - id: GOVERNANCE-CASE-001
+    assessment_id: OA-001
+    votes:
+      - id: GOVERNANCE-VOTE-001
+        reviewer_id: REVIEWER-001
+        vote: approve
+        rationale: ""
+        attestation:
+          method: typed_acknowledgement
+          signed_at: YYYY-MM-DDTHH:MM:SS+00:00
+          statement: ""
+    # reconciliation:
+    #   id: GOVERNANCE-RECON-001
+    #   reviewer_id: REVIEWER-RECONCILER
+    #   action: needs_more_evidence
+    #   rationale: ""
+    #   attestation: {...}
+
+finding_workflows:
+  - id: FINDING-WORKFLOW-001
+    finding_id: FIND-001
+    severity: high
+    owner_id: REVIEWER-OWNER
+    actions:
+      - state: accepted
+        date: YYYY-MM-DD
+        rationale: ""
+      - state: remediation_in_progress
+        date: YYYY-MM-DD
+        rationale: ""
+      - state: remediated
+        date: YYYY-MM-DD
+        rationale: ""
+        evidence_refs: [EVIDENCE-ID]
+    closure_votes:
+      - id: CLOSURE-VOTE-001
+        reviewer_id: REVIEWER-CLOSER
+        vote: approve
+        rationale: ""
+        attestation:
+          method: typed_acknowledgement
+          signed_at: YYYY-MM-DDTHH:MM:SS+00:00
+          statement: ""

@@ -1,0 +1,50 @@
+policy:
+  id: LOTO-GOVERNANCE-POLICY-V0.7
+  name: LOTO Governance and Assurance Policy
+  version: 0.7.0
+  require_attestation: true
+  require_distinct_voters: true
+  required_qualifications:
+    conclusion_vote: loto_governance_reviewer
+    finding_owner: finding_remediation_owner
+    finding_closure: finding_closure_reviewer
+    reconciliation: governance_reconciler
+
+  conclusion_rules:
+    compliant:
+      quorum: 1
+      approval_mode: unanimous
+      required_roles: []
+      require_independent_from_source_review: false
+    noncompliant:
+      quorum: 2
+      approval_mode: unanimous
+      required_roles: [ehs_manager, operations_manager]
+      require_independent_from_source_review: true
+    not_applicable:
+      quorum: 2
+      approval_mode: unanimous
+      required_roles: [ehs_manager, operations_manager]
+      require_independent_from_source_review: true
+    undetermined:
+      quorum: 0
+      approval_mode: none
+      governable: false
+
+  finding_rules:
+    medium:
+      closure_quorum: 1
+      closure_approval_mode: unanimous
+      require_owner_verifier_separation: true
+      require_remediation_evidence: true
+    high:
+      closure_quorum: 2
+      closure_approval_mode: unanimous
+      require_owner_verifier_separation: true
+      require_distinct_closure_reviewers: true
+      require_remediation_evidence: true
+
+  conflict_policy:
+    any_reject_blocks_governance: true
+    reconciliation_required_for_conflict: true
+    allowed_reconciliation_actions: [uphold_rejection, needs_more_evidence]

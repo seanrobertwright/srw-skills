@@ -1,0 +1,25 @@
+ontology:
+  id: ehs-loto-demo-v0.3-unsafe-conclusion
+  name: EH&S LOTO Demo Ontology v0.3 — Unsafe Conclusion Regression
+  version: 0.3.0
+  status: negative-regression-fixture
+  assessment_date: '2026-08-25'
+  purpose: Prove that an approved human review cannot legitimize a noncompliance conclusion when the obligation assessment still has insufficient evidence.
+
+imports:
+  - ontology-v0.3.yaml
+
+instances:
+  - id: REVIEW-AFFECTED-UNSAFE
+    type: HumanReview
+    label: Deliberately unsafe approval of affected-employee assessment
+    properties: {reviewer_role: demo_reviewer, review_date: '2026-08-25', decision: approved, rationale: 'Negative test only: this review deliberately approves a conclusion despite insufficient evidence.'}
+  - id: CONCLUSION-AFFECTED-UNSAFE
+    type: ComplianceConclusion
+    label: Deliberately unsafe noncompliance conclusion
+    properties: {conclusion_state: noncompliant, status: final, conclusion_date: '2026-08-25', scope_note: 'Negative regression fixture. This conclusion is expected to be blocked by validation.'}
+
+assertions:
+  - {id: UNSAFE-A-001, subject: OA-AFFECTED-TRAINING, predicate: has_review, object: REVIEW-AFFECTED-UNSAFE, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}
+  - {id: UNSAFE-A-002, subject: REVIEW-AFFECTED-UNSAFE, predicate: review_of, object: OA-AFFECTED-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}
+  - {id: UNSAFE-A-003, subject: REVIEW-AFFECTED-UNSAFE, predicate: results_in, object: CONCLUSION-AFFECTED-UNSAFE, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}

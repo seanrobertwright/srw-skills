@@ -1,0 +1,29 @@
+policy:
+  id: LOTO-REVIEW-POLICY-V0.6
+  name: LOTO Reviewed-State Materialization Policy
+  version: 0.6.0
+  require_active_qualification: true
+  preserve_source_layers: true
+  allow_completeness_upgrade: false
+  allow_unreviewed_semantic_promotion: false
+  required_qualifications:
+    evidence_collection: evidence_scope_reviewer
+    extracted_entity: loto_domain_reviewer
+    extracted_assertion: loto_domain_reviewer
+    obligation_assessment: loto_compliance_reviewer
+    supersession: document_control_reviewer
+  assessment_gate:
+    appears_satisfied:
+      required_applicability: applicable
+      required_evidence: sufficient
+      final_state: compliant
+    appears_not_satisfied:
+      required_applicability: applicable
+      required_evidence: sufficient
+      final_state: noncompliant
+    not_applicable:
+      required_applicability: not_applicable
+      required_evidence: not_required
+      final_state: not_applicable
+    undetermined:
+      final_state: null

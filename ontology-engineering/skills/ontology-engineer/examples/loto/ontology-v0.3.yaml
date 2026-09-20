@@ -1,0 +1,163 @@
+ontology:
+  id: ehs-loto-demo-v0.3
+  name: EH&S LOTO Demo Ontology v0.3
+  version: 0.3.0
+  status: demonstration
+  domain: occupational-safety-hazardous-energy-control
+  assessment_date: '2026-08-25'
+  purpose: Demonstrate obligation assessment, evidence sufficiency, human review gates, finding lifecycle, and final compliance conclusions on top of the v0.2 LOTO model.
+
+imports:
+  - ontology.yaml
+
+competency_questions:
+  - {id: CQ-019, question: 'Which regulatory requirements have first-class obligation assessments?', acceptance_criterion: 'Return each ObligationAssessment and its assesses_requirement target.', status: testable}
+  - {id: CQ-020, question: 'What are the applicability and evidence-sufficiency states for each obligation assessment?', acceptance_criterion: 'Return explicit applicability_state and evidence_state values.', status: testable}
+  - {id: CQ-021, question: 'Which evidence requirements are currently unsatisfied?', acceptance_criterion: 'Return evidence requirements without satisfied_by evidence and the affected assessments.', status: testable}
+  - {id: CQ-022, question: 'Can missing affected-employee training evidence automatically produce a noncompliance conclusion?', acceptance_criterion: 'No. OA-AFFECTED-TRAINING remains undetermined with insufficient evidence and no final conclusion.', status: testable}
+  - {id: CQ-023, question: 'Which assessments have an approved human review?', acceptance_criterion: 'Return OA-AUTH-TRAINING and OA-VERIFY-ISOLATION through has_review.', status: testable}
+  - {id: CQ-024, question: 'Which final compliance conclusions are allowed to exist and why?', acceptance_criterion: 'Return only conclusions linked from approved reviews where the assessment is applicable and evidence is sufficient.', status: testable}
+  - {id: CQ-025, question: 'What is the lifecycle state of each modeled finding?', acceptance_criterion: 'Return open/accepted/remediated/superseded/closed from Finding.status.', status: testable}
+  - {id: CQ-026, question: 'Which candidate conclusions still require human review before finalization?', acceptance_criterion: 'Return OA-ANNUAL-INSPECTION because its appears_not_satisfied candidate has no approved review.', status: testable}
+
+classes:
+  - {id: ObligationAssessment, label: Obligation Assessment, definition: 'A scoped evaluation of one regulatory requirement against one or more subjects, with explicit applicability, evidence sufficiency, candidate conclusion, and review state.'}
+  - {id: EvidenceRequirement, label: Evidence Requirement, definition: 'A defined evidence criterion that must be satisfied before an obligation assessment can claim sufficient support.'}
+  - {id: HumanReview, label: Human Review, definition: 'A recorded qualified-person decision that approves, rejects, or requests more evidence for an obligation assessment.'}
+  - {id: ComplianceConclusion, label: Compliance Conclusion, definition: 'A final reviewed conclusion about a scoped regulatory obligation; it may not be created solely from an LLM inference.'}
+
+predicates:
+  - {id: assesses_requirement, label: assesses requirement, definition: 'Links an obligation assessment to the single atomic requirement it evaluates.', domain: [ObligationAssessment], range: [Requirement]}
+  - {id: assesses_subject, label: assesses subject, definition: 'Links an obligation assessment to the equipment, task, employee, procedure, record, or energy source being evaluated.', domain: [ObligationAssessment], range: [Equipment, Task, Employee, EnergyControlProcedure, TrainingRecord, PeriodicInspection, EnergySource]}
+  - {id: requires_evidence, label: requires evidence, definition: 'Links an obligation assessment to an evidence criterion that must be evaluated.', domain: [ObligationAssessment], range: [EvidenceRequirement]}
+  - {id: satisfied_by, label: satisfied by, definition: 'Links an evidence requirement to evidence that satisfies the modeled criterion.', domain: [EvidenceRequirement], range: [Evidence]}
+  - {id: considered_evidence, label: considered evidence, definition: 'Links an evidence requirement to evidence that was evaluated against the criterion but did not necessarily satisfy it.', domain: [EvidenceRequirement], range: [Evidence]}
+  - {id: has_finding, label: has finding, definition: 'Links an obligation assessment to a structured finding generated or accepted during assessment.', domain: [ObligationAssessment], range: [Finding]}
+  - {id: has_review, label: has review, definition: 'Links an obligation assessment to a qualified human review record.', domain: [ObligationAssessment], range: [HumanReview]}
+  - {id: review_of, label: review of, definition: 'Links a human review back to the obligation assessment it evaluates.', domain: [HumanReview], range: [ObligationAssessment]}
+  - {id: results_in, label: results in, definition: 'Links an approved human review to the final compliance conclusion it authorizes.', domain: [HumanReview], range: [ComplianceConclusion]}
+
+sources:
+  - {id: SRC-DEMO-V03-ASSESSMENT, title: 'Fictional LOTO Obligation Assessment Worksheet', type: derived-assessment, authority_level: illustrative, version: '1', fictional: true}
+  - {id: SRC-DEMO-V03-REVIEW, title: 'Fictional Qualified EH&S Review Record', type: human-review, authority_level: illustrative, version: '1', fictional: true}
+
+instances:
+  - id: ER-AUTH-TRAINING
+    type: EvidenceRequirement
+    label: Authorized employee training evidence
+    properties: {evidence_kind: training_certificate_or_record, minimum_count: 1, criterion: 'Evidence must identify the employee and support current authorized-employee LOTO training.'}
+  - id: ER-AFFECTED-INSTRUCTION
+    type: EvidenceRequirement
+    label: Affected employee instruction evidence
+    properties: {evidence_kind: training_or_instruction_record, minimum_count: 1, criterion: 'Evidence must support instruction in the purpose and use of the energy-control procedure.'}
+  - id: ER-ANNUAL-INSPECTION
+    type: EvidenceRequirement
+    label: Current periodic inspection evidence
+    properties: {evidence_kind: inspection_record, minimum_count: 1, max_age_days: 365, criterion: 'A qualifying periodic inspection record must be no more than 365 days old at assessment.'}
+  - id: ER-STORED-ENERGY-CONTROL
+    type: EvidenceRequirement
+    label: Stored energy control evidence
+    properties: {evidence_kind: procedure_or_control_record, minimum_count: 1, criterion: 'Evidence must demonstrate a control step that renders stored mechanical web tension safe.'}
+  - id: ER-VERIFY-ISOLATION
+    type: EvidenceRequirement
+    label: Verification-of-isolation evidence
+    properties: {evidence_kind: procedure, minimum_count: 1, criterion: 'Procedure evidence must contain an explicit verification-of-isolation step before servicing.'}
+
+  - id: OA-AUTH-TRAINING
+    type: ObligationAssessment
+    label: Authorized employee training assessment for Jane Technician
+    properties: {applicability_state: applicable, evidence_state: sufficient, assessment_state: reviewed, candidate_conclusion: appears_satisfied, human_review_required: true, assessment_date: '2026-08-25'}
+  - id: OA-AFFECTED-TRAINING
+    type: ObligationAssessment
+    label: Affected employee instruction assessment for Bob Operator
+    properties: {applicability_state: applicable, evidence_state: insufficient, assessment_state: review_required, candidate_conclusion: undetermined, human_review_required: true, assessment_date: '2026-08-25'}
+  - id: OA-ANNUAL-INSPECTION
+    type: ObligationAssessment
+    label: Annual periodic inspection assessment for LOTO-COATER-002
+    properties: {applicability_state: applicable, evidence_state: partial, assessment_state: review_required, candidate_conclusion: appears_not_satisfied, human_review_required: true, assessment_date: '2026-08-25'}
+  - id: OA-STORED-ENERGY
+    type: ObligationAssessment
+    label: Stored mechanical energy control assessment for Coater #2
+    properties: {applicability_state: applicable, evidence_state: insufficient, assessment_state: review_required, candidate_conclusion: undetermined, human_review_required: true, assessment_date: '2026-08-25'}
+  - id: OA-VERIFY-ISOLATION
+    type: ObligationAssessment
+    label: Verification-of-isolation assessment for LOTO-COATER-002
+    properties: {applicability_state: applicable, evidence_state: sufficient, assessment_state: reviewed, candidate_conclusion: appears_satisfied, human_review_required: true, assessment_date: '2026-08-25'}
+
+  - id: REVIEW-AUTH-TRAINING
+    type: HumanReview
+    label: Qualified review of Jane authorized-employee training assessment
+    properties: {reviewer_role: ehs_manager, review_date: '2026-08-25', decision: approved, rationale: 'The modeled training record and evidence are sufficient for this scoped demonstration assessment.'}
+  - id: REVIEW-ANNUAL-INSPECTION
+    type: HumanReview
+    label: Qualified review of annual inspection assessment
+    properties: {reviewer_role: ehs_manager, review_date: '2026-08-25', decision: needs_more_evidence, rationale: 'The modeled inspection is older than the configured interval; no newer record is available in the fixture.'}
+  - id: REVIEW-VERIFY-ISOLATION
+    type: HumanReview
+    label: Qualified review of verification-of-isolation assessment
+    properties: {reviewer_role: ehs_manager, review_date: '2026-08-25', decision: approved, rationale: 'The modeled procedure contains an explicit verify-isolation step.'}
+
+  - id: CONCLUSION-AUTH-TRAINING
+    type: ComplianceConclusion
+    label: Final conclusion for authorized employee training assessment
+    properties: {conclusion_state: compliant, status: final, conclusion_date: '2026-08-25', scope_note: 'Fictional scoped assessment only; not a facility-wide legal conclusion.'}
+  - id: CONCLUSION-VERIFY-ISOLATION
+    type: ComplianceConclusion
+    label: Final conclusion for verification-of-isolation assessment
+    properties: {conclusion_state: compliant, status: final, conclusion_date: '2026-08-25', scope_note: 'Fictional scoped assessment only; not a facility-wide legal conclusion.'}
+
+  - id: FIND-AFFECTED-EVIDENCE
+    type: Finding
+    label: Affected employee instruction evidence not verified
+    properties: {finding_type: evidence_gap, severity: medium, status: open, opened_date: '2026-08-25', statement: 'No evidence satisfying ER-AFFECTED-INSTRUCTION is modeled for Bob Operator.'}
+  - id: FIND-INSPECTION-OVERDUE
+    type: Finding
+    label: Periodic inspection evidence is outside configured annual interval
+    properties: {finding_type: temporal_gap, severity: high, status: open, opened_date: '2026-08-25', statement: 'The newest modeled inspection is 421 days old at the assessment date.'}
+  - id: FIND-STORED-ENERGY-EVIDENCE
+    type: Finding
+    label: Stored mechanical energy control evidence not verified
+    properties: {finding_type: control_evidence_gap, severity: high, status: open, opened_date: '2026-08-25', statement: 'No evidence satisfying the stored-energy control criterion is modeled.'}
+
+assertions:
+  - {id: V3-A-001, subject: OA-AUTH-TRAINING, predicate: assesses_requirement, object: REQ-LOTO-016, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-002, subject: OA-AUTH-TRAINING, predicate: assesses_subject, object: EMP-JANE, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-003, subject: OA-AUTH-TRAINING, predicate: requires_evidence, object: ER-AUTH-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-004, subject: ER-AUTH-TRAINING, predicate: satisfied_by, object: EVID-JANE-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-005, subject: OA-AUTH-TRAINING, predicate: has_review, object: REVIEW-AUTH-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}
+  - {id: V3-A-006, subject: REVIEW-AUTH-TRAINING, predicate: review_of, object: OA-AUTH-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}
+  - {id: V3-A-007, subject: REVIEW-AUTH-TRAINING, predicate: results_in, object: CONCLUSION-AUTH-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}
+
+  - {id: V3-A-008, subject: OA-AFFECTED-TRAINING, predicate: assesses_requirement, object: REQ-LOTO-017, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-009, subject: OA-AFFECTED-TRAINING, predicate: assesses_subject, object: EMP-BOB, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-010, subject: OA-AFFECTED-TRAINING, predicate: requires_evidence, object: ER-AFFECTED-INSTRUCTION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-011, subject: OA-AFFECTED-TRAINING, predicate: has_finding, object: FIND-AFFECTED-EVIDENCE, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+
+  - {id: V3-A-012, subject: OA-ANNUAL-INSPECTION, predicate: assesses_requirement, object: REQ-LOTO-010, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-013, subject: OA-ANNUAL-INSPECTION, predicate: assesses_subject, object: PROC-COATER-002-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-014, subject: OA-ANNUAL-INSPECTION, predicate: requires_evidence, object: ER-ANNUAL-INSPECTION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-015, subject: ER-ANNUAL-INSPECTION, predicate: considered_evidence, object: EVID-INSPECTION-2025, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-016, subject: OA-ANNUAL-INSPECTION, predicate: has_finding, object: FIND-INSPECTION-OVERDUE, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-017, subject: OA-ANNUAL-INSPECTION, predicate: has_review, object: REVIEW-ANNUAL-INSPECTION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}
+  - {id: V3-A-018, subject: REVIEW-ANNUAL-INSPECTION, predicate: review_of, object: OA-ANNUAL-INSPECTION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}
+
+  - {id: V3-A-019, subject: OA-STORED-ENERGY, predicate: assesses_requirement, object: REQ-LOTO-027, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-020, subject: OA-STORED-ENERGY, predicate: assesses_subject, object: ES-MECHANICAL-001, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-021, subject: OA-STORED-ENERGY, predicate: requires_evidence, object: ER-STORED-ENERGY-CONTROL, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-022, subject: OA-STORED-ENERGY, predicate: has_finding, object: FIND-STORED-ENERGY-EVIDENCE, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-030, subject: ER-STORED-ENERGY-CONTROL, predicate: considered_evidence, object: EVID-PROCEDURE-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+
+  - {id: V3-A-023, subject: OA-VERIFY-ISOLATION, predicate: assesses_requirement, object: REQ-LOTO-029, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-024, subject: OA-VERIFY-ISOLATION, predicate: assesses_subject, object: PROC-COATER-002-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-025, subject: OA-VERIFY-ISOLATION, predicate: requires_evidence, object: ER-VERIFY-ISOLATION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-026, subject: ER-VERIFY-ISOLATION, predicate: satisfied_by, object: EVID-PROCEDURE-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-ASSESSMENT}
+  - {id: V3-A-027, subject: OA-VERIFY-ISOLATION, predicate: has_review, object: REVIEW-VERIFY-ISOLATION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}
+  - {id: V3-A-028, subject: REVIEW-VERIFY-ISOLATION, predicate: review_of, object: OA-VERIFY-ISOLATION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}
+  - {id: V3-A-029, subject: REVIEW-VERIFY-ISOLATION, predicate: results_in, object: CONCLUSION-VERIFY-ISOLATION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V03-REVIEW}
+
+rules:
+  - {id: RULE-OA-INTEGRITY, name: 'Each obligation assessment must identify one requirement, at least one subject, and evidence criteria when applicable.', kind: obligation_assessment_integrity, result_state: not_verified, severity: high, normative: false}
+  - {id: RULE-OA-EVIDENCE-COVERAGE, name: 'Each evidence requirement for an applicable obligation should be satisfied by qualifying evidence before evidence can be treated as complete.', kind: evidence_requirement_coverage, result_state: not_verified, severity: high, normative: false}
+  - {id: RULE-OA-REVIEW-GATE, name: 'A candidate appears-satisfied or appears-not-satisfied state requiring human review may not be finalized without an approved review.', kind: review_required_for_candidate, result_state: review_required, severity: high, normative: false}
+  - {id: RULE-OA-FINAL-CONCLUSION-GATE, name: 'Final compliance conclusions require an approved review; compliant/noncompliant conclusions additionally require applicability and sufficient evidence.', kind: final_conclusion_gate, result_state: blocked, severity: critical, normative: false}
+  - {id: RULE-FINDING-LIFECYCLE, name: 'Closed/remediated findings must contain the dates required by their lifecycle state.', kind: finding_lifecycle, result_state: not_verified, severity: medium, normative: false}

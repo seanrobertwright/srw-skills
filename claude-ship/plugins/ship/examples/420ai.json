@@ -1,0 +1,40 @@
+{
+  "baseBranch": "main",
+  "gate": {
+    "fast": "npm run repo-health:fast",
+    "full": "npm run repo-health"
+  },
+  "prePush": [
+    "npm run lint",
+    "npm run format:check",
+    "npm run typecheck:dashboard",
+    "npm run build:dashboard"
+  ],
+  "dbGate": {
+    "up": "npm run db:up",
+    "migrate": "npm run db:migrate && DATABASE_URL=postgres://420ai:420ai@localhost:5433/420ai_test npm run db:migrate",
+    "verify": "npm run repo-health -- --require-db"
+  },
+  "paths": {
+    "plans": ".agents/plans",
+    "codeReviews": ".agents/code-reviews",
+    "executionReports": ".agents/execution-reports"
+  },
+  "projection": {
+    "file": "SUMMARY.md",
+    "note": "scripts/check-summary.mjs FAILS the gate when an execution report exists for a slice not marked with a check next to its **<slice>** token. Flip it in BOTH the section 0 status block and the section 6 roadmap, with a one-line 'DONE <date> (PR #NN)' note, in the SAME commit as the execution report."
+  },
+  "checks": ["repo-health", "Lint, Test, Build"],
+  "merge": {
+    "strategy": "merge",
+    "admin": true,
+    "deleteBranch": true
+  },
+  "commands": {
+    "commit": "/lril:commit",
+    "codeReview": "/lril:code-review",
+    "codeReviewFix": "/lril:code-review-fix",
+    "executionReport": "/lril:execution-report",
+    "prReview": "/lril:prp-review <pr-number> --agents all"
+  }
+}

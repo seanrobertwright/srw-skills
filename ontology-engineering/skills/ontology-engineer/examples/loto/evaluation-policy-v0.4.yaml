@@ -1,0 +1,159 @@
+policy:
+  id: LOTO-EVALUATION-POLICY-V0.4
+  name: LOTO Applicability and Evidence Evaluation Policy
+  version: 0.4.0
+  assessment_selector:
+    property: evaluation_mode
+    equals: computed
+  collection_predicate: uses_evidence_collection
+  safety_invariant: >
+    A failed evidence criterion may support appears_not_satisfied only when the
+    modeled evidence collection scope is explicitly complete. Missing or
+    incomplete evidence otherwise remains undetermined.
+
+applicability_rules:
+  - id: APP-AUTHORIZED-EMPLOYEE
+    label: Authorized-employee requirement applicability
+    mode: all
+    conditions:
+      - id: AUTH-ROLE
+        kind: related_target_property
+        predicate: has_role
+        target_property: role_code
+        equals: authorized
+        missing_result: unknown
+
+  - id: APP-AFFECTED-EMPLOYEE
+    label: Affected-employee requirement applicability
+    mode: all
+    conditions:
+      - id: AFFECTED-ROLE
+        kind: related_target_property
+        predicate: has_role
+        target_property: role_code
+        equals: affected
+        missing_result: unknown
+
+  - id: APP-ACTIVE-PROCEDURE
+    label: Active procedure applicability
+    mode: all
+    conditions:
+      - id: ACTIVE-PROCEDURE
+        kind: property_equals
+        property: status
+        equals: active
+
+  - id: APP-STORED-ENERGY
+    label: Stored-energy requirement applicability
+    mode: all
+    conditions:
+      - id: STORED-ENERGY
+        kind: property_equals
+        property: stored_energy
+        equals: true
+
+evidence_profiles:
+  - id: EVP-AUTHORIZED-TRAINING
+    label: Authorized-employee training evidence profile
+    criteria:
+      - id: AUTH-TRAINING-RECORD
+        kind: relation_exists
+        predicate: has_training_record
+        min_count: 1
+        missing_result: fail
+      - id: AUTH-TRAINING-REQUIRED-FIELDS
+        kind: related_target_required_properties
+        predicate: has_training_record
+        required_properties: [training_date, status]
+        target_mode: any
+        missing_result: fail
+      - id: AUTH-TRAINING-ROLE-MATCH
+        kind: two_hop_target_property
+        first_predicate: has_training_record
+        second_predicate: training_for_role
+        target_property: role_code
+        equals: authorized
+        missing_result: fail
+
+  - id: EVP-AFFECTED-TRAINING
+    label: Affected-employee instruction evidence profile
+    criteria:
+      - id: AFFECTED-TRAINING-RECORD
+        kind: relation_exists
+        predicate: has_training_record
+        min_count: 1
+        missing_result: fail
+      - id: AFFECTED-TRAINING-REQUIRED-FIELDS
+        kind: related_target_required_properties
+        predicate: has_training_record
+        required_properties: [training_date, status]
+        target_mode: any
+        missing_result: fail
+      - id: AFFECTED-TRAINING-ROLE-MATCH
+        kind: two_hop_target_property
+        first_predicate: has_training_record
+        second_predicate: training_for_role
+        target_property: role_code
+        equals: affected
+        missing_result: fail
+
+  - id: EVP-ANNUAL-INSPECTION
+    label: Annual periodic-inspection evidence profile
+    criteria:
+      - id: INSPECTION-REQUIRED-FIELDS
+        kind: related_target_required_properties
+        predicate: inspected_by
+        required_properties: [inspection_date, certification_complete]
+        target_mode: any
+        missing_result: fail
+      - id: CURRENT-INSPECTION
+        kind: related_date_max_age
+        predicate: inspected_by
+        date_property: inspection_date
+        max_age_days: 365
+        missing_result: fail
+
+  - id: EVP-STORED-ENERGY-CONTROL
+    label: Stored-energy control evidence profile
+    criteria:
+      - id: STORED-ENERGY-PROCEDURE-COVERAGE
+        kind: inverse_relation_exists
+        predicate: controls_energy_source
+        source_type: ProcedureStep
+        missing_result: fail
+      - id: STORED-ENERGY-DOCUMENT-SECTION
+        kind: collection_contains_value
+        evidence_type: procedure_index
+        property: document_sections
+        value: stored_energy_control
+
+  - id: EVP-VERIFY-ISOLATION
+    label: Verification-of-isolation evidence profile
+    criteria:
+      - id: VERIFY-ISOLATION-STEP
+        kind: related_target_property
+        predicate: has_step
+        target_property: step_type
+        equals: verify_isolation
+        missing_result: fail
+      - id: PROCEDURE-INDEX-REQUIRED-FIELDS
+        kind: collection_required_properties
+        evidence_type: procedure_index
+        required_properties: [revision, document_sections]
+        evidence_mode: any
+      - id: VERIFICATION-DOCUMENT-SECTION
+        kind: collection_contains_value
+        evidence_type: procedure_index
+        property: document_sections
+        value: verification
+
+  - id: EVP-CONFLICTING-TRAINING
+    label: Conflicting training-evidence profile
+    criteria:
+      - id: TRAINING-EVIDENCE-COUNT
+        kind: collection_min_count
+        min_count: 2
+        evidence_type: training_record
+      - id: TRAINING-STATUS-CONSENSUS
+        kind: collection_property_consensus
+        property: training_status

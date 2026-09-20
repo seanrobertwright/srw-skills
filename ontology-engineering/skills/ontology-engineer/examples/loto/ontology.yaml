@@ -1,0 +1,194 @@
+ontology:
+  id: ehs-loto-demo
+  name: EH&S LOTO Demo Ontology
+  version: 0.2.0
+  status: demonstration
+  domain: occupational-safety-hazardous-energy-control
+  assessment_date: '2026-08-25'
+  reasoning_assumption: hybrid
+  purpose: Exercise a testable LOTO vertical slice with provenance, roles, training, inspection, regulatory requirements, evidence, and deterministic findings.
+
+scope:
+  in_scope:
+    - one fictional facility
+    - one coating department
+    - one coater
+    - one servicing task
+    - hazardous energy sources and isolation devices
+    - energy-control procedure and steps
+    - authorized and affected employee roles
+    - training evidence
+    - periodic inspection
+    - core OSHA 1910.147 requirements
+  out_of_scope:
+    - legal determination
+    - complete representation of 1910.147(f) special cases
+    - site-specific compliance conclusion
+  users: [ehs-professional, ai-agent]
+
+requirement_catalogs:
+  - ../../references/requirements/osha-1910.147.yaml
+
+competency_questions:
+  - {id: CQ-001, question: 'Which hazardous energy sources are associated with Coater #2?', acceptance_criterion: 'Return all modeled EnergySource nodes.', status: testable}
+  - {id: CQ-002, question: 'Which isolation device controls each identified energy source?', acceptance_criterion: 'Map devices and flag missing coverage.', status: testable}
+  - {id: CQ-003, question: 'Does the modeled procedure address every identified energy source?', acceptance_criterion: 'Flag stored mechanical energy as not verified.', status: testable}
+  - {id: CQ-004, question: 'Which hazards are presented by the modeled energy sources?', acceptance_criterion: 'Return linked Hazard nodes.', status: testable}
+  - {id: CQ-005, question: 'Which task is being evaluated and on what equipment?', acceptance_criterion: 'Return Clear web jam on Coater #2.', status: testable}
+  - {id: CQ-006, question: 'What modeled facts make 1910.147 potentially applicable?', acceptance_criterion: 'Trace servicing and guard-bypass context to applicability.', status: testable}
+  - {id: CQ-007, question: 'Which energy-control procedure governs the task?', acceptance_criterion: 'Return LOTO-COATER-002 Rev 4.', status: testable}
+  - {id: CQ-008, question: 'Does the procedure include verification of isolation?', acceptance_criterion: 'Return STEP-VERIFY.', status: testable}
+  - {id: CQ-009, question: 'Who is modeled as performing the servicing task?', acceptance_criterion: 'Return Jane Technician.', status: testable}
+  - {id: CQ-010, question: 'What LOTO role is assigned to the servicing employee?', acceptance_criterion: 'Return authorized employee.', status: testable}
+  - {id: CQ-011, question: 'Is authorized-employee training evidenced for the servicing employee?', acceptance_criterion: 'Return Jane training record and evidence.', status: testable}
+  - {id: CQ-012, question: 'Is affected-employee instruction evidenced for Bob Operator?', acceptance_criterion: 'Return not_verified, not a claim that training never occurred.', status: testable}
+  - {id: CQ-013, question: 'When was the most recent periodic inspection?', acceptance_criterion: 'Return 2025-06-30.', status: testable}
+  - {id: CQ-014, question: 'Is the inspection within 365 days of the assessment date?', acceptance_criterion: 'Produce an overdue finding.', status: testable}
+  - {id: CQ-015, question: 'Which atomic regulatory requirements are linked to the procedure?', acceptance_criterion: 'Traverse implements_requirement.', status: testable}
+  - {id: CQ-016, question: 'What authoritative source supports each modeled OSHA requirement?', acceptance_criterion: 'Return OSHA source and section.', status: testable}
+  - {id: CQ-017, question: 'Which statements are verified facts versus inferences?', acceptance_criterion: 'Use assertion_method and verification_state.', status: testable}
+  - {id: CQ-018, question: 'What validation findings exist?', acceptance_criterion: 'Report gaps without automatically asserting legal noncompliance.', status: testable}
+
+classes:
+  - {id: Facility, label: Facility, definition: 'A physical site in which work is conducted.'}
+  - {id: Department, label: Department, definition: 'An organizational or physical operating area within a facility.'}
+  - {id: Equipment, label: Equipment, definition: 'A machine or other work equipment with independent identity.'}
+  - {id: Task, label: Task, definition: 'A discrete work activity performed on or around equipment.'}
+  - {id: EnergySource, label: Energy Source, definition: 'A source of electrical, mechanical, hydraulic, pneumatic, chemical, thermal, or other energy.'}
+  - {id: EnergyIsolationDevice, label: Energy Isolation Device, definition: 'A device that physically prevents transmission or release of energy.'}
+  - {id: Hazard, label: Hazard, definition: 'A condition or source with potential to cause harm.'}
+  - {id: Control, label: Control, definition: 'A measure used to eliminate or reduce exposure to a hazard.'}
+  - {id: Employee, label: Employee, definition: 'A person performing work or affected by work.'}
+  - {id: LOTOEmployeeRole, label: LOTO Employee Role, definition: 'A controlled LOTO role such as authorized or affected employee.'}
+  - {id: EnergyControlProcedure, label: Energy Control Procedure, definition: 'A controlled procedure describing hazardous-energy control actions.'}
+  - {id: ProcedureStep, label: Procedure Step, definition: 'An individual action within an energy-control procedure.'}
+  - {id: TrainingRecord, label: Training Record, definition: 'A record evidencing employee instruction or training.'}
+  - {id: PeriodicInspection, label: Periodic Inspection, definition: 'A documented inspection of an energy-control procedure.'}
+  - {id: Regulation, label: Regulation, definition: 'An authoritative regulatory instrument.'}
+  - {id: Requirement, label: Requirement, definition: 'An atomic obligation or applicability condition derived from an authoritative source.'}
+  - {id: Evidence, label: Evidence, definition: 'A document, record, observation, or other item supporting an assertion.'}
+  - {id: Finding, label: Finding, definition: 'A structured result generated by validation or assessment.'}
+
+predicates:
+  - {id: contains, label: contains, definition: 'Indicates physical or organizational containment.', domain: [Facility, Department], range: [Department, Equipment]}
+  - {id: has_task, label: has task, definition: 'Associates equipment with a task performed on or around it.', domain: [Equipment], range: [Task]}
+  - {id: performed_on, label: performed on, definition: 'Identifies equipment on which a task is performed.', domain: [Task], range: [Equipment]}
+  - {id: performed_by, label: performed by, definition: 'Associates a task with an employee.', domain: [Task], range: [Employee]}
+  - {id: has_energy_source, label: has energy source, definition: 'Associates equipment with an identified energy source.', domain: [Equipment], range: [EnergySource]}
+  - {id: presents_hazard, label: presents hazard, definition: 'Associates an entity with a modeled hazard.', domain: [EnergySource, Equipment, Task], range: [Hazard]}
+  - {id: isolated_by, label: isolated by, definition: 'Associates an energy source with its documented energy-isolating device.', domain: [EnergySource], range: [EnergyIsolationDevice]}
+  - {id: controlled_by, label: controlled by, definition: 'Associates a hazard with a control.', domain: [Hazard], range: [Control]}
+  - {id: controlled_by_procedure, label: controlled by procedure, definition: 'Associates equipment or a task with an energy-control procedure.', domain: [Equipment, Task], range: [EnergyControlProcedure]}
+  - {id: has_step, label: has step, definition: 'Associates a procedure with one of its steps.', domain: [EnergyControlProcedure], range: [ProcedureStep]}
+  - {id: controls_energy_source, label: controls energy source, definition: 'States that a procedure step controls a specified energy source.', domain: [ProcedureStep], range: [EnergySource]}
+  - {id: has_role, label: has role, definition: 'Associates an employee with a modeled LOTO role.', domain: [Employee], range: [LOTOEmployeeRole]}
+  - {id: has_training_record, label: has training record, definition: 'Associates an employee with a training record.', domain: [Employee], range: [TrainingRecord]}
+  - {id: training_for_role, label: training for role, definition: 'States the LOTO role addressed by a training record.', domain: [TrainingRecord], range: [LOTOEmployeeRole]}
+  - {id: inspected_by, label: inspected by, definition: 'Associates a procedure with a periodic inspection record.', domain: [EnergyControlProcedure], range: [PeriodicInspection]}
+  - {id: implements_requirement, label: implements requirement, definition: 'Links an artifact or record to an atomic requirement it is intended to implement or evidence.', domain: [EnergyControlProcedure, TrainingRecord, PeriodicInspection, Control], range: [Requirement]}
+  - {id: applies_to, label: applies to, definition: 'Records a modeled applicability link for a requirement.', domain: [Requirement], range: [Equipment, Task, Employee, EnergyControlProcedure]}
+  - {id: supported_by, label: supported by, definition: 'Links a modeled entity or assessment result to supporting evidence.', domain: [EnergyControlProcedure, TrainingRecord, PeriodicInspection, Requirement, Finding, Equipment, EnergySource], range: [Evidence]}
+
+sources:
+  - {id: SRC-DEMO-ENERGY-SURVEY, title: 'Fictional Coater #2 Energy Survey', type: demonstration, authority_level: illustrative, version: '1', fictional: true}
+  - {id: SRC-DEMO-PROCEDURE, title: 'Fictional LOTO-COATER-002 Rev 4', type: demonstration, authority_level: illustrative, version: '4', fictional: true}
+  - {id: SRC-DEMO-EMPLOYEE, title: 'Fictional Employee Roster', type: demonstration, authority_level: illustrative, version: '1', fictional: true}
+  - {id: SRC-DEMO-TRAINING, title: 'Fictional Training Record Export', type: demonstration, authority_level: illustrative, version: '1', fictional: true}
+  - {id: SRC-DEMO-INSPECTION, title: 'Fictional Periodic Inspection Record', type: demonstration, authority_level: illustrative, version: '1', fictional: true}
+  - {id: SRC-DEMO-ASSESSMENT, title: 'Fictional Ontology Applicability Assessment', type: derived-assessment, authority_level: illustrative, version: '1', fictional: true}
+
+instances:
+  - {id: FAC-001, type: Facility, label: Demo Plant}
+  - {id: DEPT-COATING, type: Department, label: Coating Department}
+  - {id: EQ-COATER-002, type: Equipment, label: 'Coater #2', properties: {status: active}}
+  - {id: TASK-CLEAR-JAM, type: Task, label: Clear web jam, properties: {task_type: servicing, normal_production_context: true, guard_bypass_required: true}}
+  - {id: ES-ELECTRICAL-001, type: EnergySource, label: 480 VAC electrical supply, properties: {energy_type: electrical, magnitude: 480 VAC}}
+  - {id: ES-PNEUMATIC-001, type: EnergySource, label: Compressed air supply, properties: {energy_type: pneumatic, magnitude: 100 PSI}}
+  - {id: ES-MECHANICAL-001, type: EnergySource, label: Stored web tension, properties: {energy_type: mechanical, stored_energy: true}}
+  - {id: EID-DS-201, type: EnergyIsolationDevice, label: Main Disconnect DS-201, properties: {device_type: disconnect_switch, capable_of_lockout: true}}
+  - {id: EID-PV-201, type: EnergyIsolationDevice, label: Pneumatic Isolation Valve PV-201, properties: {device_type: line_valve, capable_of_lockout: true}}
+  - {id: HAZ-UNEXPECTED-START, type: Hazard, label: Unexpected energization or startup}
+  - {id: HAZ-STORED-TENSION, type: Hazard, label: Release of stored mechanical web tension}
+  - {id: CTRL-LOTO-COATER-002, type: Control, label: 'Coater #2 energy isolation control', properties: {control_type: administrative_and_physical}}
+  - {id: EMP-JANE, type: Employee, label: Jane Technician}
+  - {id: EMP-BOB, type: Employee, label: Bob Operator}
+  - {id: ROLE-AUTH, type: LOTOEmployeeRole, label: Authorized employee, properties: {role_code: authorized}}
+  - {id: ROLE-AFFECTED, type: LOTOEmployeeRole, label: Affected employee, properties: {role_code: affected}}
+  - {id: PROC-COATER-002-R4, type: EnergyControlProcedure, label: LOTO-COATER-002 Rev 4, properties: {revision: '4', status: active, intended_use: 'Hazardous-energy control for servicing Coater #2'}}
+  - {id: STEP-SHUTDOWN, type: ProcedureStep, label: Perform orderly shutdown, properties: {sequence: 10, step_type: shutdown}}
+  - {id: STEP-ELECTRICAL, type: ProcedureStep, label: Open and lock Main Disconnect DS-201, properties: {sequence: 20, step_type: isolate_energy}}
+  - {id: STEP-PNEUMATIC, type: ProcedureStep, label: Close and lock Pneumatic Isolation Valve PV-201, properties: {sequence: 30, step_type: isolate_energy}}
+  - {id: STEP-VERIFY, type: ProcedureStep, label: Verify isolation before servicing, properties: {sequence: 40, step_type: verify_isolation}}
+  - {id: TRN-JANE-2026, type: TrainingRecord, label: Jane authorized-employee LOTO training, properties: {training_date: '2026-02-15', status: current}}
+  - {id: INSP-2025-COATER-002, type: PeriodicInspection, label: 'Coater #2 LOTO periodic inspection', properties: {inspection_date: '2025-06-30', inspector_employee_id: EMP-JANE, certification_complete: true}}
+  - {id: REG-OSHA-1910.147, type: Regulation, label: 29 CFR 1910.147, properties: {authority: OSHA, title: 'The control of hazardous energy (lockout/tagout)'}}
+  - {id: EVID-EQUIPMENT-SURVEY, type: Evidence, label: 'Fictional Coater #2 Energy Survey Rev 1', properties: {evidence_type: energy_survey, fictional: true}}
+  - {id: EVID-PROCEDURE-R4, type: Evidence, label: 'Fictional LOTO-COATER-002 Rev 4', properties: {evidence_type: procedure, fictional: true}}
+  - {id: EVID-JANE-TRAINING, type: Evidence, label: Fictional Jane LOTO training certificate, properties: {evidence_type: training_certificate, fictional: true}}
+  - {id: EVID-INSPECTION-2025, type: Evidence, label: Fictional 2025 periodic inspection certificate, properties: {evidence_type: inspection_certificate, fictional: true}}
+
+assertions:
+  - {id: A-001, subject: FAC-001, predicate: contains, object: DEPT-COATING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-002, subject: DEPT-COATING, predicate: contains, object: EQ-COATER-002, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-003, subject: EQ-COATER-002, predicate: has_task, object: TASK-CLEAR-JAM, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-004, subject: TASK-CLEAR-JAM, predicate: performed_on, object: EQ-COATER-002, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-005, subject: TASK-CLEAR-JAM, predicate: performed_by, object: EMP-JANE, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-006, subject: EQ-COATER-002, predicate: has_energy_source, object: ES-ELECTRICAL-001, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-007, subject: EQ-COATER-002, predicate: has_energy_source, object: ES-PNEUMATIC-001, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-008, subject: EQ-COATER-002, predicate: has_energy_source, object: ES-MECHANICAL-001, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-009, subject: ES-ELECTRICAL-001, predicate: presents_hazard, object: HAZ-UNEXPECTED-START, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-010, subject: ES-PNEUMATIC-001, predicate: presents_hazard, object: HAZ-UNEXPECTED-START, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-011, subject: ES-MECHANICAL-001, predicate: presents_hazard, object: HAZ-STORED-TENSION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-012, subject: ES-ELECTRICAL-001, predicate: isolated_by, object: EID-DS-201, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-013, subject: ES-PNEUMATIC-001, predicate: isolated_by, object: EID-PV-201, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-014, subject: HAZ-UNEXPECTED-START, predicate: controlled_by, object: CTRL-LOTO-COATER-002, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-015, subject: HAZ-STORED-TENSION, predicate: controlled_by, object: CTRL-LOTO-COATER-002, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-016, subject: EQ-COATER-002, predicate: controlled_by_procedure, object: PROC-COATER-002-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-017, subject: TASK-CLEAR-JAM, predicate: controlled_by_procedure, object: PROC-COATER-002-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-018, subject: PROC-COATER-002-R4, predicate: has_step, object: STEP-SHUTDOWN, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-019, subject: PROC-COATER-002-R4, predicate: has_step, object: STEP-ELECTRICAL, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-020, subject: PROC-COATER-002-R4, predicate: has_step, object: STEP-PNEUMATIC, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-021, subject: PROC-COATER-002-R4, predicate: has_step, object: STEP-VERIFY, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-022, subject: STEP-ELECTRICAL, predicate: controls_energy_source, object: ES-ELECTRICAL-001, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-023, subject: STEP-PNEUMATIC, predicate: controls_energy_source, object: ES-PNEUMATIC-001, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-024, subject: EMP-JANE, predicate: has_role, object: ROLE-AUTH, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-EMPLOYEE}
+  - {id: A-025, subject: EMP-BOB, predicate: has_role, object: ROLE-AFFECTED, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-EMPLOYEE}
+  - {id: A-026, subject: EMP-JANE, predicate: has_training_record, object: TRN-JANE-2026, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-TRAINING}
+  - {id: A-027, subject: TRN-JANE-2026, predicate: training_for_role, object: ROLE-AUTH, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-TRAINING}
+  - {id: A-028, subject: PROC-COATER-002-R4, predicate: inspected_by, object: INSP-2025-COATER-002, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-INSPECTION}
+  - {id: A-029, subject: EQ-COATER-002, predicate: supported_by, object: EVID-EQUIPMENT-SURVEY, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-030, subject: ES-ELECTRICAL-001, predicate: supported_by, object: EVID-EQUIPMENT-SURVEY, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-031, subject: ES-PNEUMATIC-001, predicate: supported_by, object: EVID-EQUIPMENT-SURVEY, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-032, subject: ES-MECHANICAL-001, predicate: supported_by, object: EVID-EQUIPMENT-SURVEY, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-ENERGY-SURVEY}
+  - {id: A-033, subject: PROC-COATER-002-R4, predicate: supported_by, object: EVID-PROCEDURE-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-034, subject: TRN-JANE-2026, predicate: supported_by, object: EVID-JANE-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-TRAINING}
+  - {id: A-035, subject: INSP-2025-COATER-002, predicate: supported_by, object: EVID-INSPECTION-2025, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-INSPECTION}
+  - {id: A-036, subject: PROC-COATER-002-R4, predicate: implements_requirement, object: REQ-LOTO-005, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-037, subject: PROC-COATER-002-R4, predicate: implements_requirement, object: REQ-LOTO-006, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-038, subject: PROC-COATER-002-R4, predicate: implements_requirement, object: REQ-LOTO-007, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-039, subject: PROC-COATER-002-R4, predicate: implements_requirement, object: REQ-LOTO-009, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-040, subject: PROC-COATER-002-R4, predicate: implements_requirement, object: REQ-LOTO-023, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-041, subject: PROC-COATER-002-R4, predicate: implements_requirement, object: REQ-LOTO-024, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-042, subject: PROC-COATER-002-R4, predicate: implements_requirement, object: REQ-LOTO-025, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-043, subject: PROC-COATER-002-R4, predicate: implements_requirement, object: REQ-LOTO-029, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-PROCEDURE}
+  - {id: A-044, subject: TRN-JANE-2026, predicate: implements_requirement, object: REQ-LOTO-016, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-TRAINING}
+  - {id: A-045, subject: INSP-2025-COATER-002, predicate: implements_requirement, object: REQ-LOTO-010, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-INSPECTION}
+  - {id: A-046, subject: REQ-LOTO-001, predicate: applies_to, object: TASK-CLEAR-JAM, assertion_method: inferred, verification_state: not_verified, source_id: SRC-DEMO-ASSESSMENT}
+  - {id: A-047, subject: REQ-LOTO-002, predicate: applies_to, object: TASK-CLEAR-JAM, assertion_method: inferred, verification_state: not_verified, source_id: SRC-DEMO-ASSESSMENT}
+  - {id: A-048, subject: REQ-LOTO-003, predicate: applies_to, object: EQ-COATER-002, assertion_method: inferred, verification_state: not_verified, source_id: SRC-DEMO-ASSESSMENT}
+  - {id: A-049, subject: REQ-LOTO-005, predicate: applies_to, object: EQ-COATER-002, assertion_method: inferred, verification_state: not_verified, source_id: SRC-DEMO-ASSESSMENT}
+  - {id: A-050, subject: REQ-LOTO-025, predicate: applies_to, object: EQ-COATER-002, assertion_method: inferred, verification_state: not_verified, source_id: SRC-DEMO-ASSESSMENT}
+  - {id: A-051, subject: REQ-LOTO-027, predicate: applies_to, object: EQ-COATER-002, assertion_method: inferred, verification_state: not_verified, source_id: SRC-DEMO-ASSESSMENT}
+  - {id: A-052, subject: REQ-LOTO-029, predicate: applies_to, object: EQ-COATER-002, assertion_method: inferred, verification_state: not_verified, source_id: SRC-DEMO-ASSESSMENT}
+
+rules:
+  - {id: RULE-ENERGY-ISOLATION-COVERAGE, name: 'Each modeled energy source should have an isolation device.', kind: relation_coverage, source_class: EnergySource, predicate: isolated_by, result_state: not_verified, severity: high, normative: false}
+  - {id: RULE-PROCEDURE-ENERGY-COVERAGE, name: 'Each modeled energy source should be addressed by a procedure step.', kind: inverse_relation_coverage, source_class: EnergySource, via_predicate: controls_energy_source, result_state: not_verified, severity: high, normative: false}
+  - {id: RULE-PROCEDURE-VERIFY-STEP, name: 'Each active energy-control procedure should include a verification step.', kind: related_target_property, source_class: EnergyControlProcedure, predicate: has_step, target_property: step_type, expected_value: verify_isolation, result_state: not_verified, severity: high, normative: false}
+  - {id: RULE-AUTHORIZED-TRAINING, name: 'Employees modeled as authorized should have a training record.', kind: role_training_coverage, employee_class: Employee, role_predicate: has_role, role_property: role_code, role_value: authorized, training_predicate: has_training_record, result_state: not_verified, severity: high, normative: false}
+  - {id: RULE-AFFECTED-TRAINING, name: 'Employees modeled as affected should have an instruction or training record.', kind: role_training_coverage, employee_class: Employee, role_predicate: has_role, role_property: role_code, role_value: affected, training_predicate: has_training_record, result_state: not_verified, severity: medium, normative: false}
+  - {id: RULE-ANNUAL-INSPECTION, name: 'Active energy-control procedures should have an inspection no older than 365 days.', kind: related_date_max_age, source_class: EnergyControlProcedure, predicate: inspected_by, date_property: inspection_date, max_age_days: 365, result_state: overdue, severity: high, normative: false}
+  - {id: RULE-PROCEDURE-EVIDENCE, name: 'Energy-control procedures should link to evidence.', kind: relation_coverage, source_class: EnergyControlProcedure, predicate: supported_by, result_state: not_verified, severity: medium, normative: false}
+  - {id: RULE-TRAINING-EVIDENCE, name: 'Training records should link to evidence.', kind: relation_coverage, source_class: TrainingRecord, predicate: supported_by, result_state: not_verified, severity: medium, normative: false}
+  - {id: RULE-INSPECTION-EVIDENCE, name: 'Periodic inspections should link to evidence.', kind: relation_coverage, source_class: PeriodicInspection, predicate: supported_by, result_state: not_verified, severity: medium, normative: false}
+  - {id: RULE-INSPECTION-INDEPENDENCE, name: 'The modeled periodic inspector should not be an employee using the inspected procedure.', kind: inspection_independence, procedure_class: EnergyControlProcedure, inspection_predicate: inspected_by, inspector_property: inspector_employee_id, task_procedure_predicate: controlled_by_procedure, task_employee_predicate: performed_by, result_state: not_verified, severity: high, normative: false}

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated agent installs
+.claude/skills/ontology-engineer/
+.agents/skills/ontology-engineer/
+
+# Local validation output
+validation-report.json
+validation-report.md

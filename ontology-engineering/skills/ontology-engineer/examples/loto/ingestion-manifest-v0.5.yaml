@@ -1,0 +1,235 @@
+ingestion:
+  id: RUN-LOTO-V05-DEMO
+  label: Fictional LOTO evidence extraction run
+  run_date: '2026-08-25'
+  extractor: ontology-engineer-agent
+  extractor_version: '0.5-demo'
+  schema_version: '0.5.0'
+  ontology_id: ehs-loto-demo-v0.5-ingested
+  ontology_name: EH&S LOTO Demo Ontology v0.5 — Ingested Evidence
+
+collections:
+  - id: COL5-PROCEDURE-R4
+    label: Controlled LOTO-COATER-002 Rev 4 source
+    requested_coverage: complete
+    acquisition_method: controlled_document_revision
+    bounded_scope: Entire controlled revision LOTO-COATER-002 Rev 4
+    coverage_basis: Document-control export identified Rev 4 as the full active controlled revision and supplied the complete file.
+    expected_item_count: 1
+    received_item_count: 1
+    source_system: fictional-document-control
+    coverage_asserted_by: fictional-document-control-export
+
+  - id: COL5-TRAINING-SEARCH
+    label: LOTO training semantic-search results
+    requested_coverage: complete
+    acquisition_method: semantic_search
+    bounded_scope: Search for Coater #2 LOTO training records for Jane Technician and Bob Operator
+    coverage_basis: Semantic retrieval over a fictional training corpus; recall is not established.
+    expected_item_count: null
+    received_item_count: 1
+    source_system: fictional-training-search
+    retrieval_query: Jane Bob Coater 2 LOTO authorized affected training
+    coverage_asserted_by: retrieval-process
+
+  - id: COL5-INSPECTION-REGISTER
+    label: Complete periodic-inspection register snapshot
+    requested_coverage: complete
+    acquisition_method: authoritative_register_snapshot
+    bounded_scope: All periodic inspection records for LOTO-COATER-002 through 2026-08-25
+    coverage_basis: Fictional register export attests that all records in the bounded procedure/date scope were included.
+    expected_item_count: 1
+    received_item_count: 1
+    source_system: fictional-inspection-register
+    coverage_asserted_by: fictional-register-export
+
+documents:
+  - id: DOC5-LOTO-COATER-002-R4
+    collection_id: COL5-PROCEDURE-R4
+    title: Fictional LOTO-COATER-002 Rev 4
+    document_type: energy_control_procedure
+    evidence_type: procedure_index
+    source_type: controlled-procedure
+    authority_level: internal-controlled-document
+    revision: '4'
+    effective_date: '2025-03-01'
+    retrieved_date: '2026-08-25'
+    source_uri: fictional://document-control/LOTO-COATER-002/rev4
+    sha256: demo-procedure-sha256
+    normalized_sections:
+      - shutdown
+      - electrical_isolation
+      - pneumatic_isolation
+      - verification
+    evidence_properties:
+      document_sections:
+        - shutdown
+        - electrical_isolation
+        - pneumatic_isolation
+        - verification
+      procedure_id: PROC-COATER-002-R4
+      status: active
+    fragments:
+      - id: FRAG5-PROC-SHUTDOWN
+        locator: section 3.1
+        page: 2
+        section: shutdown
+        heading: Shutdown
+        normalized_claim: The procedure contains an orderly shutdown step.
+        confidence: 0.99
+      - id: FRAG5-PROC-ELECTRICAL
+        locator: section 3.2
+        page: 2
+        section: electrical_isolation
+        heading: Electrical isolation
+        normalized_claim: Main Disconnect DS-201 is opened and locked.
+        normalized_values: {isolation_device: EID-DS-201}
+        confidence: 0.99
+      - id: FRAG5-PROC-PNEUMATIC
+        locator: section 3.3
+        page: 3
+        section: pneumatic_isolation
+        heading: Pneumatic isolation
+        normalized_claim: Pneumatic Isolation Valve PV-201 is closed and locked.
+        normalized_values: {isolation_device: EID-PV-201}
+        confidence: 0.99
+      - id: FRAG5-PROC-VERIFY
+        locator: section 3.4
+        page: 3
+        section: verification
+        heading: Verification
+        normalized_claim: Isolation is verified before servicing begins.
+        confidence: 0.98
+
+  - id: DOC5-JANE-TRAINING-2026
+    collection_id: COL5-TRAINING-SEARCH
+    title: Fictional Jane Technician LOTO training record
+    document_type: training_record
+    evidence_type: training_record
+    source_type: training-record
+    authority_level: internal-record
+    retrieved_date: '2026-08-25'
+    source_uri: fictional://training/record/JANE-2026-LOTO
+    sha256: demo-jane-training-sha256
+    evidence_properties:
+      employee_id: EMP-JANE
+      training_status: current
+      training_type: authorized_loto
+      completion_date: '2026-02-15'
+    fragments:
+      - id: FRAG5-JANE-TRAINING
+        locator: record fields
+        section: training_record
+        normalized_claim: Jane Technician completed authorized-employee LOTO training on 2026-02-15.
+        normalized_values: {employee_id: EMP-JANE, training_date: '2026-02-15', role: authorized, status: current}
+        confidence: 0.97
+
+  - id: DOC5-INSPECTION-2025
+    collection_id: COL5-INSPECTION-REGISTER
+    title: Fictional 2025 Coater #2 periodic inspection record
+    document_type: periodic_inspection_record
+    evidence_type: inspection_record
+    source_type: inspection-register-record
+    authority_level: internal-record
+    retrieved_date: '2026-08-25'
+    source_uri: fictional://inspection-register/INSP-2025-COATER-002
+    sha256: demo-inspection-sha256
+    evidence_properties:
+      procedure_id: PROC-COATER-002-R4
+      inspection_date: '2025-06-30'
+      certification_complete: true
+    fragments:
+      - id: FRAG5-INSPECTION-DATE
+        locator: record header
+        section: inspection_certification
+        normalized_claim: The periodic inspection was performed on 2025-06-30.
+        normalized_values: {inspection_date: '2025-06-30', procedure_id: PROC-COATER-002-R4}
+        confidence: 0.99
+
+entities:
+  - id: TRN5-JANE-2026
+    type: TrainingRecord
+    label: Extracted Jane authorized-employee training record
+    source_document_id: DOC5-JANE-TRAINING-2026
+    source_locator: record fields
+    confidence: 0.97
+    properties:
+      training_date: '2026-02-15'
+      status: current
+
+  - id: INSP5-2025-COATER-002
+    type: PeriodicInspection
+    label: Extracted 2025 Coater #2 periodic inspection
+    source_document_id: DOC5-INSPECTION-2025
+    source_locator: record header
+    confidence: 0.99
+    properties:
+      inspection_date: '2025-06-30'
+      inspector_employee_id: EMP-JANE
+      certification_complete: true
+
+facts:
+  - id: ING5-A-JANE-TRAINING
+    subject: EMP-JANE
+    predicate: has_training_record
+    object: TRN5-JANE-2026
+    source_document_id: DOC5-JANE-TRAINING-2026
+    source_locator: record fields
+    confidence: 0.97
+
+  - id: ING5-A-JANE-ROLE
+    subject: TRN5-JANE-2026
+    predicate: training_for_role
+    object: ROLE-AUTH
+    source_document_id: DOC5-JANE-TRAINING-2026
+    source_locator: record fields
+    confidence: 0.96
+
+  - id: ING5-A-PROC-INSPECTION
+    subject: PROC-COATER-002-R4
+    predicate: inspected_by
+    object: INSP5-2025-COATER-002
+    source_document_id: DOC5-INSPECTION-2025
+    source_locator: record header
+    confidence: 0.99
+
+assessments:
+  - id: OA5-AUTH-TRAINING
+    label: Ingested authorized-training assessment for Jane Technician
+    requirement: REQ-LOTO-016
+    subjects: [EMP-JANE]
+    applicability_rule: APP-AUTHORIZED-EMPLOYEE
+    evidence_profile: EVP-AUTHORIZED-TRAINING
+    evidence_collections: [COL5-TRAINING-SEARCH]
+
+  - id: OA5-AFFECTED-TRAINING
+    label: Ingested affected-training assessment for Bob Operator
+    requirement: REQ-LOTO-017
+    subjects: [EMP-BOB]
+    applicability_rule: APP-AFFECTED-EMPLOYEE
+    evidence_profile: EVP-AFFECTED-TRAINING
+    evidence_collections: [COL5-TRAINING-SEARCH]
+
+  - id: OA5-ANNUAL-INSPECTION
+    label: Ingested periodic-inspection assessment for LOTO-COATER-002
+    requirement: REQ-LOTO-010
+    subjects: [PROC-COATER-002-R4]
+    applicability_rule: APP-ACTIVE-PROCEDURE
+    evidence_profile: EVP-ANNUAL-INSPECTION
+    evidence_collections: [COL5-INSPECTION-REGISTER]
+
+  - id: OA5-STORED-ENERGY
+    label: Ingested stored-energy control assessment
+    requirement: REQ-LOTO-027
+    subjects: [ES-MECHANICAL-001]
+    applicability_rule: APP-STORED-ENERGY
+    evidence_profile: EVP-STORED-ENERGY-CONTROL
+    evidence_collections: [COL5-PROCEDURE-R4]
+
+  - id: OA5-VERIFY-ISOLATION
+    label: Ingested verification-of-isolation assessment
+    requirement: REQ-LOTO-029
+    subjects: [PROC-COATER-002-R4]
+    applicability_rule: APP-ACTIVE-PROCEDURE
+    evidence_profile: EVP-VERIFY-ISOLATION
+    evidence_collections: [COL5-PROCEDURE-R4]

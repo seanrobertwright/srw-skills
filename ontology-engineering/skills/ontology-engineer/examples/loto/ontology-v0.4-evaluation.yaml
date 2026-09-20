@@ -1,0 +1,211 @@
+ontology:
+  id: ehs-loto-demo-v0.4
+  name: EH&S LOTO Demo Ontology v0.4 — Computed Evaluation
+  version: 0.4.0
+  status: demonstration
+  domain: occupational-safety-hazardous-energy-control
+  assessment_date: '2026-08-25'
+  purpose: Demonstrate deterministic applicability and evidence-state computation from ontology facts, evidence-scope completeness, and declarative evaluation policy.
+
+imports:
+  - ontology-v0.3.yaml
+
+competency_questions:
+  - {id: CQ-027, question: 'Can applicability be computed from explicit ontology facts instead of manually assigned?', acceptance_criterion: 'Computed assessments return applicable, not_applicable, or unknown from declarative rules.', status: testable}
+  - {id: CQ-028, question: 'Can evidence sufficiency be computed from graph relationships, dates, and evidence collections?', acceptance_criterion: 'Computed assessments return sufficient, partial, insufficient, conflicting, not_required, or unknown.', status: testable}
+  - {id: CQ-029, question: 'Does missing evidence remain undetermined when the evidence scope is incomplete?', acceptance_criterion: 'OA4-AFFECTED-TRAINING remains partial/undetermined and OA4-STORED-ENERGY-UNBOUNDED remains insufficient/undetermined.', status: testable}
+  - {id: CQ-030, question: 'Can a failed criterion support an adverse candidate when the evidence scope is explicitly complete?', acceptance_criterion: 'Annual inspection and stored-energy assessments return sufficient/appears_not_satisfied only with complete evidence collections.', status: testable}
+  - {id: CQ-031, question: 'Can the engine distinguish explicit not-applicability from missing applicability data?', acceptance_criterion: 'Alice is not_applicable because role=other; Eric is unknown because no role evidence exists.', status: testable}
+  - {id: CQ-032, question: 'Can conflicting evidence be detected without forcing a conclusion?', acceptance_criterion: 'Chris training evidence returns conflicting/undetermined.', status: testable}
+  - {id: CQ-033, question: 'Can positive evidence produce a candidate satisfaction result?', acceptance_criterion: 'Jane training and procedure verification return sufficient/appears_satisfied.', status: testable}
+  - {id: CQ-034, question: 'Does the engine preserve human review as a separate final gate?', acceptance_criterion: 'The evaluator produces candidate conclusions only; no final ComplianceConclusion is generated.', status: testable}
+
+classes:
+  - id: EvidenceCollection
+    label: Evidence Collection
+    definition: A bounded set of evidence evaluated for a specific assessment scope, with an explicit completeness claim.
+
+predicates:
+  - id: uses_evidence_collection
+    label: uses evidence collection
+    definition: Links a computed obligation assessment to the bounded evidence collection used to interpret absence and completeness.
+    domain: [ObligationAssessment]
+    range: [EvidenceCollection]
+  - id: contains_evidence
+    label: contains evidence
+    definition: Links an evidence collection to an evidence artifact contained in that assessed scope.
+    domain: [EvidenceCollection]
+    range: [Evidence]
+
+sources:
+  - id: SRC-DEMO-V04-EVALUATION
+    title: Fictional LOTO v0.4 Evaluation Dataset
+    type: derived-assessment
+    authority_level: illustrative
+    version: '1'
+    fictional: true
+  - id: SRC-DEMO-V04-INVENTORY
+    title: Fictional Evidence Inventory Completeness Record
+    type: evidence-inventory
+    authority_level: illustrative
+    version: '1'
+    fictional: true
+
+instances:
+  - id: ROLE-OTHER
+    type: LOTOEmployeeRole
+    label: Other employee
+    properties: {role_code: other}
+
+  - {id: EMP-ALICE, type: Employee, label: Alice Office Administrator}
+  - {id: EMP-CHRIS, type: Employee, label: Chris Technician}
+  - {id: EMP-ERIC, type: Employee, label: Eric Contractor}
+
+  - id: TRN-CHRIS-A
+    type: TrainingRecord
+    label: Chris LOTO training record A
+    properties: {training_date: '2026-03-01', status: current}
+  - id: TRN-CHRIS-B
+    type: TrainingRecord
+    label: Chris LOTO training record B
+    properties: {training_date: '2024-03-01', status: disputed}
+
+  - id: EVID-PROCEDURE-R4-INDEX
+    type: Evidence
+    label: Indexed sections for LOTO-COATER-002 Rev 4
+    properties:
+      evidence_type: procedure_index
+      revision: '4'
+      document_sections: [intended_use, shutdown, isolation, verification]
+      fictional: true
+
+  - id: EVID-CHRIS-TRAIN-A
+    type: Evidence
+    label: Chris training export record A
+    properties: {evidence_type: training_record, training_status: current, employee_id: EMP-CHRIS, fictional: true}
+  - id: EVID-CHRIS-TRAIN-B
+    type: Evidence
+    label: Chris training export record B
+    properties: {evidence_type: training_record, training_status: expired, employee_id: EMP-CHRIS, fictional: true}
+
+  - id: EC-JANE-TRAINING
+    type: EvidenceCollection
+    label: Jane authorized-training evidence collection
+    properties: {coverage: complete, source_id: SRC-DEMO-V04-INVENTORY, coverage_basis: 'Complete fictional training export for Jane within the demonstration scope.'}
+  - id: EC-BOB-TRAINING
+    type: EvidenceCollection
+    label: Bob affected-training evidence collection
+    properties: {coverage: partial, source_id: SRC-DEMO-V04-INVENTORY, coverage_basis: 'Partial fictional training export; absence cannot prove the training did not occur.'}
+  - id: EC-COATER-INSPECTIONS
+    type: EvidenceCollection
+    label: Coater #2 periodic-inspection evidence collection
+    properties: {coverage: complete, source_id: SRC-DEMO-V04-INVENTORY, coverage_basis: 'Complete fictional inspection inventory through the assessment date.'}
+  - id: EC-PROCEDURE-R4
+    type: EvidenceCollection
+    label: LOTO-COATER-002 Rev 4 procedure-content collection
+    properties: {coverage: complete, source_id: SRC-DEMO-V04-INVENTORY, coverage_basis: 'Full current fictional procedure revision was evaluated.'}
+  - id: EC-ALICE-TRAINING
+    type: EvidenceCollection
+    label: Alice training evidence collection
+    properties: {coverage: complete, source_id: SRC-DEMO-V04-INVENTORY, coverage_basis: 'Complete fictional personnel-role scope used only to demonstrate not-applicability.'}
+  - id: EC-CHRIS-TRAINING
+    type: EvidenceCollection
+    label: Chris conflicting-training evidence collection
+    properties: {coverage: complete, source_id: SRC-DEMO-V04-INVENTORY, coverage_basis: 'Complete fictional export contains contradictory status records.'}
+
+  - id: OA4-AUTH-TRAINING
+    type: ObligationAssessment
+    label: Computed authorized-employee training assessment for Jane
+    properties: {evaluation_mode: computed, applicability_rule: APP-AUTHORIZED-EMPLOYEE, evidence_profile: EVP-AUTHORIZED-TRAINING, applicability_state: pending, evidence_state: unknown, assessment_state: draft, candidate_conclusion: undetermined, human_review_required: true}
+  - id: OA4-AFFECTED-TRAINING
+    type: ObligationAssessment
+    label: Computed affected-employee instruction assessment for Bob
+    properties: {evaluation_mode: computed, applicability_rule: APP-AFFECTED-EMPLOYEE, evidence_profile: EVP-AFFECTED-TRAINING, applicability_state: pending, evidence_state: unknown, assessment_state: draft, candidate_conclusion: undetermined, human_review_required: true}
+  - id: OA4-ANNUAL-INSPECTION
+    type: ObligationAssessment
+    label: Computed annual inspection assessment for LOTO-COATER-002
+    properties: {evaluation_mode: computed, applicability_rule: APP-ACTIVE-PROCEDURE, evidence_profile: EVP-ANNUAL-INSPECTION, applicability_state: pending, evidence_state: unknown, assessment_state: draft, candidate_conclusion: undetermined, human_review_required: true}
+  - id: OA4-STORED-ENERGY
+    type: ObligationAssessment
+    label: Computed stored-energy control assessment with complete procedure scope
+    properties: {evaluation_mode: computed, applicability_rule: APP-STORED-ENERGY, evidence_profile: EVP-STORED-ENERGY-CONTROL, applicability_state: pending, evidence_state: unknown, assessment_state: draft, candidate_conclusion: undetermined, human_review_required: true}
+  - id: OA4-VERIFY-ISOLATION
+    type: ObligationAssessment
+    label: Computed verification-of-isolation assessment
+    properties: {evaluation_mode: computed, applicability_rule: APP-ACTIVE-PROCEDURE, evidence_profile: EVP-VERIFY-ISOLATION, applicability_state: pending, evidence_state: unknown, assessment_state: draft, candidate_conclusion: undetermined, human_review_required: true}
+  - id: OA4-NOT-APPLICABLE
+    type: ObligationAssessment
+    label: Computed affected-employee applicability assessment for Alice
+    properties: {evaluation_mode: computed, applicability_rule: APP-AFFECTED-EMPLOYEE, evidence_profile: EVP-AFFECTED-TRAINING, applicability_state: pending, evidence_state: unknown, assessment_state: draft, candidate_conclusion: undetermined, human_review_required: true}
+  - id: OA4-CONFLICTING-TRAINING
+    type: ObligationAssessment
+    label: Computed authorized-training assessment with conflicting evidence for Chris
+    properties: {evaluation_mode: computed, applicability_rule: APP-AUTHORIZED-EMPLOYEE, evidence_profile: EVP-CONFLICTING-TRAINING, applicability_state: pending, evidence_state: unknown, assessment_state: draft, candidate_conclusion: undetermined, human_review_required: true}
+  - id: OA4-STORED-ENERGY-UNBOUNDED
+    type: ObligationAssessment
+    label: Stored-energy assessment with unknown evidence-scope completeness
+    properties: {evaluation_mode: computed, applicability_rule: APP-STORED-ENERGY, evidence_profile: EVP-STORED-ENERGY-CONTROL, applicability_state: pending, evidence_state: unknown, assessment_state: draft, candidate_conclusion: undetermined, human_review_required: true, scenario_role: regression_only}
+  - id: OA4-UNKNOWN-APPLICABILITY
+    type: ObligationAssessment
+    label: Affected-employee assessment with missing role evidence for Eric
+    properties: {evaluation_mode: computed, applicability_rule: APP-AFFECTED-EMPLOYEE, evidence_profile: EVP-AFFECTED-TRAINING, applicability_state: pending, evidence_state: unknown, assessment_state: draft, candidate_conclusion: undetermined, human_review_required: true, scenario_role: regression_only}
+
+assertions:
+  - {id: V4-A-001, subject: EMP-ALICE, predicate: has_role, object: ROLE-OTHER, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-002, subject: EMP-CHRIS, predicate: has_role, object: ROLE-AUTH, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-003, subject: EMP-CHRIS, predicate: has_training_record, object: TRN-CHRIS-A, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-004, subject: EMP-CHRIS, predicate: has_training_record, object: TRN-CHRIS-B, assertion_method: human_asserted, verification_state: conflicting, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-005, subject: TRN-CHRIS-A, predicate: training_for_role, object: ROLE-AUTH, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-006, subject: TRN-CHRIS-B, predicate: training_for_role, object: ROLE-AUTH, assertion_method: human_asserted, verification_state: conflicting, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-007, subject: TRN-CHRIS-A, predicate: supported_by, object: EVID-CHRIS-TRAIN-A, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-008, subject: TRN-CHRIS-B, predicate: supported_by, object: EVID-CHRIS-TRAIN-B, assertion_method: human_asserted, verification_state: conflicting, source_id: SRC-DEMO-V04-EVALUATION}
+
+  - {id: V4-A-009, subject: EC-JANE-TRAINING, predicate: contains_evidence, object: EVID-JANE-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+  - {id: V4-A-010, subject: EC-COATER-INSPECTIONS, predicate: contains_evidence, object: EVID-INSPECTION-2025, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+  - {id: V4-A-011, subject: EC-PROCEDURE-R4, predicate: contains_evidence, object: EVID-PROCEDURE-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+  - {id: V4-A-011B, subject: EC-PROCEDURE-R4, predicate: contains_evidence, object: EVID-PROCEDURE-R4-INDEX, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+  - {id: V4-A-012, subject: EC-CHRIS-TRAINING, predicate: contains_evidence, object: EVID-CHRIS-TRAIN-A, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+  - {id: V4-A-013, subject: EC-CHRIS-TRAINING, predicate: contains_evidence, object: EVID-CHRIS-TRAIN-B, assertion_method: human_asserted, verification_state: conflicting, source_id: SRC-DEMO-V04-INVENTORY}
+
+  - {id: V4-A-014, subject: OA4-AUTH-TRAINING, predicate: assesses_requirement, object: REQ-LOTO-016, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-015, subject: OA4-AUTH-TRAINING, predicate: assesses_subject, object: EMP-JANE, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-016, subject: OA4-AUTH-TRAINING, predicate: requires_evidence, object: ER-AUTH-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-017, subject: OA4-AUTH-TRAINING, predicate: uses_evidence_collection, object: EC-JANE-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+
+  - {id: V4-A-018, subject: OA4-AFFECTED-TRAINING, predicate: assesses_requirement, object: REQ-LOTO-017, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-019, subject: OA4-AFFECTED-TRAINING, predicate: assesses_subject, object: EMP-BOB, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-020, subject: OA4-AFFECTED-TRAINING, predicate: requires_evidence, object: ER-AFFECTED-INSTRUCTION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-021, subject: OA4-AFFECTED-TRAINING, predicate: uses_evidence_collection, object: EC-BOB-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+
+  - {id: V4-A-022, subject: OA4-ANNUAL-INSPECTION, predicate: assesses_requirement, object: REQ-LOTO-010, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-023, subject: OA4-ANNUAL-INSPECTION, predicate: assesses_subject, object: PROC-COATER-002-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-024, subject: OA4-ANNUAL-INSPECTION, predicate: requires_evidence, object: ER-ANNUAL-INSPECTION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-025, subject: OA4-ANNUAL-INSPECTION, predicate: uses_evidence_collection, object: EC-COATER-INSPECTIONS, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+
+  - {id: V4-A-026, subject: OA4-STORED-ENERGY, predicate: assesses_requirement, object: REQ-LOTO-027, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-027, subject: OA4-STORED-ENERGY, predicate: assesses_subject, object: ES-MECHANICAL-001, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-028, subject: OA4-STORED-ENERGY, predicate: requires_evidence, object: ER-STORED-ENERGY-CONTROL, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-029, subject: OA4-STORED-ENERGY, predicate: uses_evidence_collection, object: EC-PROCEDURE-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+
+  - {id: V4-A-030, subject: OA4-VERIFY-ISOLATION, predicate: assesses_requirement, object: REQ-LOTO-029, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-031, subject: OA4-VERIFY-ISOLATION, predicate: assesses_subject, object: PROC-COATER-002-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-032, subject: OA4-VERIFY-ISOLATION, predicate: requires_evidence, object: ER-VERIFY-ISOLATION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-033, subject: OA4-VERIFY-ISOLATION, predicate: uses_evidence_collection, object: EC-PROCEDURE-R4, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+
+  - {id: V4-A-034, subject: OA4-NOT-APPLICABLE, predicate: assesses_requirement, object: REQ-LOTO-017, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-035, subject: OA4-NOT-APPLICABLE, predicate: assesses_subject, object: EMP-ALICE, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-036, subject: OA4-NOT-APPLICABLE, predicate: requires_evidence, object: ER-AFFECTED-INSTRUCTION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-037, subject: OA4-NOT-APPLICABLE, predicate: uses_evidence_collection, object: EC-ALICE-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+
+  - {id: V4-A-038, subject: OA4-CONFLICTING-TRAINING, predicate: assesses_requirement, object: REQ-LOTO-016, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-039, subject: OA4-CONFLICTING-TRAINING, predicate: assesses_subject, object: EMP-CHRIS, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-040, subject: OA4-CONFLICTING-TRAINING, predicate: requires_evidence, object: ER-AUTH-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-041, subject: OA4-CONFLICTING-TRAINING, predicate: uses_evidence_collection, object: EC-CHRIS-TRAINING, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-INVENTORY}
+
+  - {id: V4-A-042, subject: OA4-STORED-ENERGY-UNBOUNDED, predicate: assesses_requirement, object: REQ-LOTO-027, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-043, subject: OA4-STORED-ENERGY-UNBOUNDED, predicate: assesses_subject, object: ES-MECHANICAL-001, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-044, subject: OA4-STORED-ENERGY-UNBOUNDED, predicate: requires_evidence, object: ER-STORED-ENERGY-CONTROL, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+
+  - {id: V4-A-045, subject: OA4-UNKNOWN-APPLICABILITY, predicate: assesses_requirement, object: REQ-LOTO-017, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-046, subject: OA4-UNKNOWN-APPLICABILITY, predicate: assesses_subject, object: EMP-ERIC, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}
+  - {id: V4-A-047, subject: OA4-UNKNOWN-APPLICABILITY, predicate: requires_evidence, object: ER-AFFECTED-INSTRUCTION, assertion_method: human_asserted, verification_state: verified, source_id: SRC-DEMO-V04-EVALUATION}

@@ -1,0 +1,38 @@
+ontology:
+  id: ehs-loto-demo-v0.7-remediation-evidence
+  name: EH&S LOTO Demo v0.7 Reviewed Remediation Evidence
+  version: 0.7.0
+  status: demonstration-reviewed-evidence
+  assessment_date: '2026-08-25'
+
+classes: []
+predicates: []
+competency_questions: []
+rules: []
+
+sources:
+  - id: SRC-V07-INSPECTION-2026
+    title: Fictional 2026 Coater #2 periodic inspection certification
+    type: reviewed-remediation-evidence
+    authority_level: internal-reviewed
+    version: '1'
+    retrieved_date: '2026-08-25'
+    source_uri: fictional://inspection-register/INSP-2026-COATER-002
+    sha256: demo-2026-inspection-remediation-sha256
+
+instances:
+  - id: EVID7-INSPECTION-2026
+    type: Evidence
+    label: Reviewed 2026 Coater #2 periodic inspection evidence
+    properties:
+      evidence_type: inspection_record
+      procedure_id: PROC-COATER-002-R4
+      inspection_date: '2026-08-20'
+      certification_complete: true
+      review_state: accepted
+      reviewed_date: '2026-08-25'
+      source_locator: inspection certification record
+      source_uri: fictional://inspection-register/INSP-2026-COATER-002
+      sha256: demo-2026-inspection-remediation-sha256
+
+assertions: []

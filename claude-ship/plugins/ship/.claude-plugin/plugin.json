@@ -1,0 +1,12 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "ship",
+  "version": "0.2.0",
+  "description": "Self-contained end-to-end ship pipeline for a finished slice of work: commit → code-review → report → PR → CI → deep review → merge, with a user-controlled triage gate at every review pass. Bundles the commit/review/report commands it delegates to.",
+  "author": {
+    "name": "Sean Wright",
+    "email": "seanrobertwright@gmail.com"
+  },
+  "repository": "https://github.com/seanrobertwright/claude-ship",
+  "keywords": ["workflow", "pull-request", "code-review", "ci", "release", "claude-code"]
+}
